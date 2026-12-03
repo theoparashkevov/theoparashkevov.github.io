@@ -38,6 +38,7 @@ Privacy rules — do NOT relax these:
   REST endpoint only returns public repos by design.
 - The weekly scheduled rebuild in `.github/workflows/deploy.yml` exists only
   to refresh this data; the token there cannot see anything outside this repo.
+
 ## Internationalization
 
 The site is multilingual: English (default, unprefixed URLs), Chinese (`/zh/`), German (`/de/`). Before changing pages, components, or content, read `docs/handbook/i18n.md` and ADR-0013. Key rules:

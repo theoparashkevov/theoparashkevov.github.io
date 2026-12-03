@@ -26,11 +26,7 @@ const generatedLabel = activity
   : null;
 ---
 
-<BaseLayout
-  title={t.metaTitle}
-  description={t.metaDescription}
-  lang={lang}
->
+<BaseLayout title={t.metaTitle} description={t.metaDescription} lang={lang}>
   <section class="container-page pt-16 pb-10 sm:pt-24">
     <p
       class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted"
@@ -139,9 +135,7 @@ const generatedLabel = activity
         data-reveal="scale"
       >
         <h2 class="text-2xl font-semibold tracking-tight text-fg">{t.unavailableTitle}</h2>
-        <p class="mx-auto mt-3 max-w-xl text-muted">
-          {t.unavailableText}
-        </p>
+        <p class="mx-auto mt-3 max-w-xl text-muted">{t.unavailableText}</p>
         {github && (
           <div class="mt-7">
             <a
@@ -178,9 +172,7 @@ const generatedLabel = activity
         <h2 class="relative text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
           {t.moreTitle}
         </h2>
-        <p class="relative mx-auto mt-3 max-w-xl text-muted">
-          {t.moreText}
-        </p>
+        <p class="relative mx-auto mt-3 max-w-xl text-muted">{t.moreText}</p>
         <div class="relative mt-7 flex flex-wrap items-center justify-center gap-3">
           <a
             href={`${github.href}?tab=repositories`}

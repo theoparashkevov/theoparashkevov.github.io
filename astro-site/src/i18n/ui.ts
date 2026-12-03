@@ -189,7 +189,8 @@ const en = {
     metaDescription: 'Open-source work and GitHub contribution activity of Teo Parashkevov.',
     badge: 'Open source',
     title: 'Open Source',
-    subtitle: 'My public GitHub activity: contributions over the last year and the repositories I keep coming back to.',
+    subtitle:
+      'My public GitHub activity: contributions over the last year and the repositories I keep coming back to.',
     contributionsLastYear: '{count} contributions in the last year',
     viaGithub: 'via GitHub',
     statContributions: 'Contributions',
@@ -203,7 +204,8 @@ const en = {
     sortedByActivity: 'Sorted by most recent activity.',
     dataFrom: 'Data from {date}',
     unavailableTitle: 'Activity unavailable',
-    unavailableText: 'GitHub activity could not be loaded during the last site build. It refreshes on the next rebuild — or view it live on my GitHub profile.',
+    unavailableText:
+      'GitHub activity could not be loaded during the last site build. It refreshes on the next rebuild — or view it live on my GitHub profile.',
     viewRepos: 'View repositories on GitHub',
     moreTitle: 'More on GitHub',
     moreText: 'Forks, experiments and day-to-day work live on my GitHub profile.',
@@ -213,10 +215,12 @@ const en = {
   },
   publications: {
     metaTitle: 'Publications',
-    metaDescription: 'Academic publications and papers by Teo Parashkevov, including co-authored peer-reviewed work.',
+    metaDescription:
+      'Academic publications and papers by Teo Parashkevov, including co-authored peer-reviewed work.',
     badge: 'Peer-reviewed work',
     title: 'Publications',
-    subtitle: "Papers I have written, published or co-authored. Full text is embedded where available; external links point to the official record on the publisher's or ResearchGate's website.",
+    subtitle:
+      "Papers I have written, published or co-authored. Full text is embedded where available; external links point to the official record on the publisher's or ResearchGate's website.",
     featured: 'Featured',
     downloadPdf: 'Download PDF',
     pdfFallback: 'Your browser does not support embedded PDFs.',
@@ -427,7 +431,8 @@ const zh: UiStrings = {
     sortedByActivity: '按最近活动排序。',
     dataFrom: '数据来自 {date}',
     unavailableTitle: '活动不可用',
-    unavailableText: '上次构建网站时无法加载 GitHub 活动。它将在下次重建时刷新——您也可以直接访问我的 GitHub 主页查看。',
+    unavailableText:
+      '上次构建网站时无法加载 GitHub 活动。它将在下次重建时刷新——您也可以直接访问我的 GitHub 主页查看。',
     viewRepos: '在 GitHub 上查看仓库',
     moreTitle: 'GitHub 上查看更多',
     moreText: 'Fork、实验和日常工作都在我的 GitHub 主页上。',
@@ -440,7 +445,8 @@ const zh: UiStrings = {
     metaDescription: 'Teo Parashkevov 的学术出版物与论文，包括合作发表的同行评审作品。',
     badge: '同行评审作品',
     title: '学术发表',
-    subtitle: '我撰写、发表或合作发表的论文。凡可获得全文的均内嵌展示；外部链接指向出版方或 ResearchGate 官网的正式记录。',
+    subtitle:
+      '我撰写、发表或合作发表的论文。凡可获得全文的均内嵌展示；外部链接指向出版方或 ResearchGate 官网的正式记录。',
     featured: '精选',
     downloadPdf: '下载 PDF',
     pdfFallback: '您的浏览器不支持内嵌 PDF。',
@@ -578,9 +584,11 @@ const de: UiStrings = {
     tagPageTitle: '#{tag}-Beiträge',
     tagPageDescription: 'Alle {count} {articles} von Teo Parashkevov mit dem Tag #{tag}.',
     emptyTagTitle: 'Noch keine Beiträge mit #{tag}',
-    emptyTagMessage: 'Mit diesem Tag gibt es im Moment nichts. Stöbere stattdessen im gesamten Archiv.',
+    emptyTagMessage:
+      'Mit diesem Tag gibt es im Moment nichts. Stöbere stattdessen im gesamten Archiv.',
     seriesEyebrow: 'Serie',
-    seriesDescription: 'Eine mehrteilige Geschichte, der Reihe nach. {count} Teile, neueste zuletzt.',
+    seriesDescription:
+      'Eine mehrteilige Geschichte, der Reihe nach. {count} Teile, neueste zuletzt.',
     seriesPageTitle: '{name}-Serie',
     seriesPageDescription: '{count}-teilige Serie von Teo Parashkevov: {name}.',
   },
@@ -645,7 +653,8 @@ const de: UiStrings = {
     metaDescription: 'Open-Source-Arbeit und GitHub-Contribution-Aktivität von Teo Parashkevov.',
     badge: 'Open Source',
     title: 'Open Source',
-    subtitle: 'Meine öffentliche GitHub-Aktivität: Beiträge des letzten Jahres und die Repositories, zu denen ich immer wieder zurückkehre.',
+    subtitle:
+      'Meine öffentliche GitHub-Aktivität: Beiträge des letzten Jahres und die Repositories, zu denen ich immer wieder zurückkehre.',
     contributionsLastYear: '{count} Beiträge im letzten Jahr',
     viaGithub: 'via GitHub',
     statContributions: 'Beiträge',
@@ -659,7 +668,8 @@ const de: UiStrings = {
     sortedByActivity: 'Sortiert nach letzter Aktivität.',
     dataFrom: 'Daten vom {date}',
     unavailableTitle: 'Aktivität nicht verfügbar',
-    unavailableText: 'Die GitHub-Aktivität konnte beim letzten Build nicht geladen werden. Sie wird beim nächsten Rebuild aktualisiert — oder live auf meinem GitHub-Profil ansehen.',
+    unavailableText:
+      'Die GitHub-Aktivität konnte beim letzten Build nicht geladen werden. Sie wird beim nächsten Rebuild aktualisiert — oder live auf meinem GitHub-Profil ansehen.',
     viewRepos: 'Repositories auf GitHub ansehen',
     moreTitle: 'Mehr auf GitHub',
     moreText: 'Forks, Experimente und tägliche Arbeit leben auf meinem GitHub-Profil.',
@@ -669,10 +679,12 @@ const de: UiStrings = {
   },
   publications: {
     metaTitle: 'Publikationen',
-    metaDescription: 'Wissenschaftliche Publikationen und Papers von Teo Parashkevov, einschließlich peer-reviewter Koautorschaften.',
+    metaDescription:
+      'Wissenschaftliche Publikationen und Papers von Teo Parashkevov, einschließlich peer-reviewter Koautorschaften.',
     badge: 'Peer-reviewed Arbeit',
     title: 'Publikationen',
-    subtitle: 'Papers, die ich geschrieben, veröffentlicht oder mitverfasst habe. Der Volltext ist eingebettet, wo verfügbar; externe Links führen zum offiziellen Eintrag beim Verlag oder auf ResearchGate.',
+    subtitle:
+      'Papers, die ich geschrieben, veröffentlicht oder mitverfasst habe. Der Volltext ist eingebettet, wo verfügbar; externe Links führen zum offiziellen Eintrag beim Verlag oder auf ResearchGate.',
     featured: 'Empfohlen',
     downloadPdf: 'PDF herunterladen',
     pdfFallback: 'Dein Browser unterstützt keine eingebetteten PDFs.',

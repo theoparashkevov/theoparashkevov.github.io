@@ -46,7 +46,13 @@ export interface Skill {
 }
 
 const HARD_SKILL_ICONS: AboutIconName[] = ['sparkles', 'code', 'layers', 'database', 'chart'];
-const SOFT_SKILL_ICONS: AboutIconName[] = ['message', 'users', 'puzzle', 'search', 'graduation-cap'];
+const SOFT_SKILL_ICONS: AboutIconName[] = [
+  'message',
+  'users',
+  'puzzle',
+  'search',
+  'graduation-cap',
+];
 
 export function getHardSkills(lang: Lang): Skill[] {
   return usePageTranslations(lang).about.hardSkills.map((skill, index) => ({
