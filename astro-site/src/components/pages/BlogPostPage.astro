@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import { readingTime, type LocalizedPost } from '../../lib/posts';
+import type { Lang } from '../../i18n/utils';
+
+export interface Props {
+  lang: Lang;
+  post: LocalizedPost;
+  prev?: LocalizedPost;
+  next?: LocalizedPost;
+}
+
+const { lang, post, prev, next } = Astro.props;
+const { Content, headings } = await render(post.post);
+const minutes = readingTime(post.post.body);
+---
+
+<PostLayout post={post} headings={headings} minutes={minutes} prev={prev} next={next} lang={lang}>
+  <Content />
+</PostLayout>

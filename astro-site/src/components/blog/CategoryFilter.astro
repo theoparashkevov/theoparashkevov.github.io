@@ -1,26 +1,31 @@
 ---
 import { categoryUrl, type Category } from './categories';
+import { localizedPath, useTranslations, type Lang } from '../../i18n/utils';
 
 export interface Props {
   categories: Category[];
   total: number;
   current?: string;
+  lang: Lang;
 }
 
-const { categories, total, current } = Astro.props;
+const { categories, total, current, lang } = Astro.props;
+const t = useTranslations(lang);
 
 const items = [
-  { label: 'All posts', href: '/blog/', count: total, active: !current },
+  { label: t.blog.allPosts, href: localizedPath(lang, '/blog/'), count: total, active: !current },
   ...categories.map((category) => ({
     label: category.name,
-    href: categoryUrl(category.slug),
+    href: categoryUrl(category.slug, lang),
     count: category.count,
     active: category.slug === current,
   })),
 ];
+
+const countNoun = (count: number) => (count === 1 ? t.common.post : t.common.posts);
 ---
 
-<nav aria-label="Filter posts by category">
+<nav aria-label={t.a11y.filterByCategory}>
   <ul class="flex flex-wrap gap-2" data-reveal-stagger="40">
     {items.map((item) => (
       <li data-reveal="fade">
@@ -46,7 +51,7 @@ const items = [
           >
             {item.count}
           </span>
-          <span class="sr-only">{`, ${item.count} ${item.count === 1 ? 'post' : 'posts'}`}</span>
+          <span class="sr-only">{`, ${item.count} ${countNoun(item.count)}`}</span>
         </a>
       </li>
     ))}

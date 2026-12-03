@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHeader from '../blog/BlogHeader.astro';
+import PostArchive from '../blog/PostArchive.astro';
+import EmptyState from '../blog/EmptyState.astro';
+import type { Tag } from '../blog/tags';
+import type { LocalizedPost } from '../../lib/posts';
+import { format, localizedPath, useTranslations, type Lang } from '../../i18n/utils';
+
+export interface Props {
+  lang: Lang;
+  tag: Tag;
+  posts: LocalizedPost[];
+}
+
+const { lang, tag, posts } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  title={format(t.blog.tagPageTitle, { tag: tag.name })}
+  description={format(t.blog.tagPageDescription, {
+    count: tag.count,
+    articles: tag.count === 1 ? t.blog.article : t.blog.articles,
+    tag: tag.name,
+  })}
+  lang={lang}
+>
+  <div class="container-page py-14 sm:py-20">
+    <BlogHeader
+      eyebrow={t.blog.tagEyebrow}
+      title={`#${tag.name}`}
+      count={posts.length}
+      backHref={localizedPath(lang, '/blog/')}
+      backLabel={t.blog.allPosts}
+      lang={lang}
+    >
+      {format(t.blog.tagDescription, { tag: tag.name })}
+    </BlogHeader>
+
+    <div class="mt-14">
+      {posts.length > 0 ? (
+        <PostArchive posts={posts} lang={lang} />
+      ) : (
+        <EmptyState
+          title={format(t.blog.emptyTagTitle, { tag: tag.name })}
+          message={t.blog.emptyTagMessage}
+          href={localizedPath(lang, '/blog/')}
+          linkLabel={t.blog.seeAllPosts}
+          lang={lang}
+        />
+      )}
+    </div>
+  </div>
+</BaseLayout>

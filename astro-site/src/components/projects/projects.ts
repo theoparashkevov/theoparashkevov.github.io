@@ -1,4 +1,5 @@
 import type { IconName } from '../Icon.astro';
+import { usePageTranslations, type Lang } from '../../i18n/utils';
 
 export interface Project {
   name: string;
@@ -8,37 +9,38 @@ export interface Project {
   url?: string;
 }
 
-export const PROJECTS: Project[] = [
+// Structural data only; names and descriptions come from the dictionaries
+// (src/i18n/pages.ts) in the same order. Tags stay English as tech keywords.
+const PROJECT_STRUCTURE: { icon: IconName; tags: string[]; url?: string }[] = [
   {
-    name: 'Manufacturing Optimization',
-    description:
-      'MRP/ERP optimization software based on linear programming and neural network optimization.',
     icon: 'sparkles',
     tags: ['Linear programming', 'Neural networks', 'MRP/ERP'],
   },
   {
-    name: 'Referendo',
-    description: 'Python-based medical healthcare web platform for data analytics using surveys.',
     icon: 'users',
     tags: ['Python', 'Healthcare', 'Data analytics'],
     url: 'https://referendo.com',
   },
   {
-    name: 'Python Learning Materials',
-    description:
-      'Various resources for learning the Python programming language, including code examples, exercises, and projects. Whether you are a beginner or an experienced programmer, you will find something useful here to help you improve your Python skills.',
     icon: 'book',
     tags: ['Python', 'Education'],
     url: 'https://theoparashkevov.github.io/python-learning-materials/',
   },
   {
-    name: 'Telegram Resource Management Bot',
-    description: 'A resource management bot service for Linux written in C/C++.',
     icon: 'code',
     tags: ['C/C++', 'Linux', 'Telegram'],
     url: 'https://github.com/theoparashkevov/TelegramBot-C-CPP',
   },
 ];
+
+export function getProjects(lang: Lang): Project[] {
+  const items = usePageTranslations(lang).projects.items;
+  return PROJECT_STRUCTURE.map((structure, index) => ({
+    ...structure,
+    name: items[index].name,
+    description: items[index].description,
+  }));
+}
 
 export function displayUrl(url: string): string {
   const { hostname, pathname } = new URL(url);

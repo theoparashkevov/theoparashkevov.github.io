@@ -38,15 +38,7 @@ export const AUTHOR_OCCUPATION = {
     'Senior software engineer and machine learning engineer building production AI/ML systems, scalable Python backends and data platforms. Former Software Engineer Intern at Microsoft (Shanghai); currently Senior Software Engineer (AI/ML) at B EYE (Sofia).',
 };
 
-export const NAV_LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/open-source/', label: 'Open Source' },
-  { href: '/publications/', label: 'Publications' },
-  { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
-] as const;
+// Main navigation links are localized — see getNavLinks() in src/i18n/utils.ts.
 
 export const SOCIAL_LINKS = [
   { label: 'GitHub', href: 'https://github.com/theoparashkevov', icon: 'github' },

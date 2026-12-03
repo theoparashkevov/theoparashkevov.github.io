@@ -1,13 +1,16 @@
 ---
 import Icon from '../Icon.astro';
+import { format, useTranslations, type Lang } from '../../i18n/utils';
 
 export interface Props {
   markdown: string;
   plain: string;
   title: string;
+  lang: Lang;
 }
 
-const { markdown, plain, title } = Astro.props;
+const { markdown, plain, title, lang } = Astro.props;
+const t = useTranslations(lang).copyPost;
 ---
 
 <div class="copy-post relative inline-block" data-reveal="fade">
@@ -16,12 +19,13 @@ const { markdown, plain, title } = Astro.props;
     class="copy-post-toggle press inline-flex h-10 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm font-medium text-muted transition-[color,background-color,border-color,scale] duration-200 hover:border-accent/40 hover:bg-accent-soft hover:text-accent active:scale-95"
     aria-haspopup="menu"
     aria-expanded="false"
+    data-label-default={t.label}
   >
     <span class="copy-post-icons relative inline-grid size-[15px]" aria-hidden="true">
       <Icon name="copy" size={15} class="copy-post-idle" />
       <Icon name="check" size={15} class="copy-post-done" />
     </span>
-    <span class="copy-post-label">Copy post</span>
+    <span class="copy-post-label">{t.label}</span>
     <Icon
       name="chevron-down"
       size={14}
@@ -32,7 +36,7 @@ const { markdown, plain, title } = Astro.props;
   <div
     class="copy-post-menu invisible absolute top-full left-0 z-20 mt-2 min-w-44 rounded-xl border border-border bg-surface p-1.5 opacity-0 shadow-lift transition-[opacity,transform] duration-200 ease-out-expo -translate-y-1"
     role="menu"
-    aria-label={`Copy options for ${title}`}
+    aria-label={format(t.menuAria, { title })}
   >
     <button
       type="button"
@@ -43,8 +47,8 @@ const { markdown, plain, title } = Astro.props;
     >
       <Icon name="code" size={15} class="text-subtle" />
       <span>
-        <span class="block font-medium">Markdown</span>
-        <span class="block text-xs text-subtle">Formatted source (.md)</span>
+        <span class="block font-medium">{t.markdown}</span>
+        <span class="block text-xs text-subtle">{t.markdownHint}</span>
       </span>
     </button>
     <button
@@ -56,13 +60,23 @@ const { markdown, plain, title } = Astro.props;
     >
       <Icon name="list" size={15} class="text-subtle" />
       <span>
-        <span class="block font-medium">Plain text</span>
-        <span class="block text-xs text-subtle">No formatting</span>
+        <span class="block font-medium">{t.plain}</span>
+        <span class="block text-xs text-subtle">{t.plainHint}</span>
       </span>
     </button>
   </div>
 
   <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+  <span
+    hidden
+    data-copy-strings
+    data-label-copied={t.copied}
+    data-label-failed={t.copyFailed}
+    data-status-copied={t.copiedStatus}
+    data-status-failed={t.copyFailedStatus}
+    data-format-markdown={t.markdown}
+    data-format-plain={t.plain}
+  ></span>
 </div>
 
 <style>
@@ -188,23 +202,29 @@ const { markdown, plain, title } = Astro.props;
         }
       });
 
+      const strings = root.querySelector<HTMLElement>('[data-copy-strings]');
       menu.querySelectorAll<HTMLButtonElement>('.copy-post-option').forEach((option) => {
         option.addEventListener('click', async () => {
-          const format = option.dataset.copyFormat === 'markdown' ? 'Markdown' : 'Plain text';
+          const isMarkdown = option.dataset.copyFormat === 'markdown';
+          const formatName = isMarkdown
+            ? (strings?.dataset.formatMarkdown ?? 'Markdown')
+            : (strings?.dataset.formatPlain ?? 'Plain text');
           const ok = await copyText(option.dataset.copyContent ?? '');
           close();
           toggle.classList.toggle('is-copied', ok);
           setLabel(
             root,
-            ok ? 'Copied!' : 'Copy failed',
-            ok ? `Post copied as ${format}` : 'Could not copy the post'
+            ok ? (strings?.dataset.labelCopied ?? '') : (strings?.dataset.labelFailed ?? ''),
+            ok
+              ? (strings?.dataset.statusCopied ?? '').replace('{format}', formatName)
+              : (strings?.dataset.statusFailed ?? '')
           );
           window.clearTimeout(timers.get(root));
           timers.set(
             root,
             window.setTimeout(() => {
               toggle.classList.remove('is-copied');
-              setLabel(root, 'Copy post', '');
+              setLabel(root, toggle.dataset.labelDefault ?? '', '');
             }, 2000)
           );
         });

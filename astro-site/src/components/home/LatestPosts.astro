@@ -2,36 +2,50 @@
 import PostCard from '../PostCard.astro';
 import Icon from '../Icon.astro';
 import SectionHeading from './SectionHeading.astro';
-import type { Post } from '../../lib/posts';
+import type { LocalizedPost } from '../../lib/posts';
+import { localizedPath, useTranslations, type Lang } from '../../i18n/utils';
 
 export interface Props {
-  posts: Post[];
+  posts: LocalizedPost[];
+  lang: Lang;
 }
 
-const { posts } = Astro.props;
+const { posts, lang } = Astro.props;
+const t = useTranslations(lang);
 const [featured, ...rest] = posts;
 ---
 
 <section class="container-page py-20 sm:py-24" aria-labelledby="latest-title">
   <SectionHeading
     id="latest-title"
-    eyebrow="From the blog"
-    title="Latest posts"
-    description="Notes, tutorials and talks on machine learning, Python and building software that lasts."
-    href="/blog/"
-    linkLabel="All posts"
+    eyebrow={t.home.latestEyebrow}
+    title={t.home.latestTitle}
+    description={t.home.latestDescription}
+    href={localizedPath(lang, '/blog/')}
+    linkLabel={t.home.allPosts}
   />
 
   {featured ? (
     <>
       <div class="mt-12 *:h-full" data-reveal>
-        <PostCard post={featured} featured />
+        <PostCard
+          post={featured.post}
+          slug={featured.slug}
+          fallback={featured.translationFallback}
+          featured
+          lang={lang}
+        />
       </div>
       {rest.length > 0 && (
         <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger="100">
-          {rest.map((post) => (
+          {rest.map((item) => (
             <div class="h-full *:h-full" data-reveal>
-              <PostCard post={post} />
+              <PostCard
+                post={item.post}
+                slug={item.slug}
+                fallback={item.translationFallback}
+                lang={lang}
+              />
             </div>
           ))}
         </div>
@@ -43,8 +57,8 @@ const [featured, ...rest] = posts;
       data-reveal
     >
       <Icon name="book" size={28} class="text-accent" />
-      <p class="font-semibold">New posts are on the way</p>
-      <p class="text-sm text-muted">Check back soon, or subscribe to the RSS feed.</p>
+      <p class="font-semibold">{t.home.emptyTitle}</p>
+      <p class="text-sm text-muted">{t.home.emptyText}</p>
     </div>
   )}
 </section>

@@ -14,25 +14,29 @@ import ReadingProgress from '../components/post/ReadingProgress.astro';
 import CodeBlocks from '../components/post/CodeBlocks.astro';
 import MermaidDiagrams from '../components/post/MermaidDiagrams.astro';
 import { AUTHOR, SITE_TITLE, SITE_URL } from '../consts';
-import type { Post } from '../lib/posts';
+import type { LocalizedPost } from '../lib/posts';
 import { postUrl, slugify } from '../lib/posts';
+import { htmlLang, localizedPath, useTranslations, type Lang } from '../i18n/utils';
 
 export interface Props {
-  post: Post;
+  post: LocalizedPost;
   headings: MarkdownHeading[];
   minutes: number;
-  prev?: Post;
-  next?: Post;
+  lang: Lang;
+  prev?: LocalizedPost;
+  next?: LocalizedPost;
 }
 
-const { post, headings, minutes, prev, next } = Astro.props;
+const { post: localized, headings, minutes, lang, prev, next } = Astro.props;
+const { post, slug, translationFallback } = localized;
 const { title, description, pubDate, updatedDate, heroImage, heroAlt, tags, categories, author } =
   post.data;
+const t = useTranslations(lang);
 const postMarkdown = post.body ?? '';
 const postPlainText = markdownToPlainText(postMarkdown);
 
 const site = Astro.site ?? new URL(SITE_URL);
-const url = new URL(postUrl(post), site).href;
+const url = new URL(postUrl({ id: slug }, lang), site).href;
 const hasToc = headings.some((heading) => heading.depth >= 2 && heading.depth <= 3);
 const seriesParts = await getSeriesParts(post);
 
@@ -46,18 +50,26 @@ const jsonLd = {
   image: new URL(heroImage ?? AUTHOR.avatar, site).href,
   datePublished: pubDate.toISOString(),
   dateModified: (updatedDate ?? pubDate).toISOString(),
-  author: { '@type': 'Person', name: author, url: new URL('/about/', site).href },
+  author: {
+    '@type': 'Person',
+    name: author,
+    url: new URL(localizedPath(lang, '/about/'), site).href,
+  },
   publisher: {
     '@type': 'Person',
     name: AUTHOR.name,
     url: site.href,
     image: new URL(AUTHOR.avatar, site).href,
   },
-  isPartOf: { '@type': 'Blog', name: SITE_TITLE, url: new URL('/blog/', site).href },
+  isPartOf: {
+    '@type': 'Blog',
+    name: SITE_TITLE,
+    url: new URL(localizedPath(lang, '/blog/'), site).href,
+  },
   articleSection: categories[0],
   keywords: [...categories, ...tags].join(', ') || undefined,
   wordCount: post.body?.split(/\s+/).filter(Boolean).length,
-  inLanguage: 'en',
+  inLanguage: htmlLang[lang],
 };
 const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 ---
@@ -71,18 +83,27 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   publishedTime={pubDate}
   modifiedTime={updatedDate}
   tags={[...categories, ...tags]}
+  lang={lang}
 >
   <script type="application/ld+json" slot="head" set:html={jsonLdString} />
   <ReadingProgress />
-  <CodeBlocks />
+  <CodeBlocks lang={lang} />
   <MermaidDiagrams />
 
   <article class="container-page pt-10 pb-20 sm:pt-14 lg:pb-28">
-    <PostHeader post={post} minutes={minutes} />
+    {translationFallback && (
+      <div
+        class="mb-8 rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm text-muted"
+        data-reveal="fade"
+      >
+        {t.post.notTranslated}
+      </div>
+    )}
+    <PostHeader post={post} minutes={minutes} lang={lang} />
 
     {seriesParts && (
       <div class="mt-8">
-        <SeriesNav post={post} parts={seriesParts} />
+        <SeriesNav post={post} parts={seriesParts} lang={lang} />
       </div>
     )}
 
@@ -94,7 +115,7 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     >
       {hasToc && (
         <aside class="min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-          <TableOfContents headings={headings} />
+          <TableOfContents headings={headings} lang={lang} />
         </aside>
       )}
 
@@ -107,13 +128,13 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
           <div class="flex flex-wrap items-center gap-2" data-reveal>
             <span class="mr-1 inline-flex items-center gap-1.5 text-sm font-semibold text-fg">
               <Icon name="tag" size={16} class="text-subtle" />
-              Tags
+              {t.post.tags}
             </span>
-            <ul class="flex flex-wrap gap-2" aria-label="Tags">
+            <ul class="flex flex-wrap gap-2" aria-label={t.post.tags}>
               {tags.map((tag) => (
                 <li>
                   <a
-                    href={`/blog/tag/${slugify(tag)}/`}
+                    href={localizedPath(lang, `/blog/tag/${slugify(tag)}/`)}
                     class="inline-block rounded-full bg-surface-2 px-3 py-1 font-mono text-xs text-muted transition-[color,background-color] duration-200 hover:bg-accent hover:text-accent-contrast"
                   >
                     #{tag}
@@ -125,15 +146,15 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
         )}
 
         <div class="flex flex-wrap items-center gap-4" data-reveal>
-          <ShareLinks url={url} title={title} />
-          <CopyPost markdown={postMarkdown} plain={postPlainText} title={title} />
+          <ShareLinks url={url} title={title} lang={lang} />
+          <CopyPost markdown={postMarkdown} plain={postPlainText} title={title} lang={lang} />
         </div>
 
-        <PostNav prev={prev} next={next} />
+        <PostNav prev={prev} next={next} lang={lang} />
 
         <div data-reveal="fade">
           <a
-            href="/blog/"
+            href={localizedPath(lang, '/blog/')}
             class="group link-underline inline-flex items-center gap-2 text-sm font-semibold text-accent"
           >
             <Icon
@@ -141,7 +162,7 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
               size={16}
               class="transition-transform duration-300 ease-out-expo group-hover:-translate-x-1"
             />
-            Back to all posts
+            {t.post.backToAll}
           </a>
         </div>
       </footer>

@@ -2,15 +2,29 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { getPublishedPosts, postUrl, formatDate } from '../lib/posts';
+import { languages, useTranslations } from '../i18n/utils';
 
 const recent = (await getPublishedPosts()).slice(0, 3);
+
+// 404.html is a single static file served for every locale; strings for all
+// languages are embedded and swapped client-side based on the URL prefix.
+const en = useTranslations('en').notFound;
+const translations = Object.fromEntries(
+  languages.map((lang) => {
+    const t = useTranslations(lang).notFound;
+    return [
+      lang,
+      {
+        ...t,
+        readBlogHref: lang === 'en' ? '/blog/' : `/${lang}/blog/`,
+        homeHref: lang === 'en' ? '/' : `/${lang}/`,
+      },
+    ];
+  })
+);
 ---
 
-<BaseLayout
-  title="Page not found"
-  description="The page you were looking for doesn't exist or has moved."
-  noindex
->
+<BaseLayout title={en.metaTitle} description={en.metaDescription} noindex>
   <section class="relative isolate overflow-hidden">
     <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
       <div class="blob blob-a bg-accent/20 dark:bg-accent/25"></div>
@@ -52,19 +66,20 @@ const recent = (await getPublishedPosts()).slice(0, 3);
       <h1
         class="enter mt-5 text-3xl font-bold tracking-tight text-balance text-fg sm:text-5xl"
         style="--enter-delay: 160ms"
+        data-i18n="heading"
       >
-        This page wandered off
+        {en.heading}
       </h1>
 
       <p class="enter mt-4 max-w-xl text-pretty text-muted sm:text-lg" style="--enter-delay: 240ms">
-        The page{' '}
+        <span data-i18n="textBefore">{en.textBefore}</span>{' '}
         <code
           class="rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-sm break-all text-fg"
           data-missing-path
         >
           you requested
         </code>{' '}
-        doesn't exist or has moved. Let's get you back on track.
+        <span data-i18n="textAfter">{en.textAfter}</span>
       </p>
 
       <div
@@ -73,17 +88,19 @@ const recent = (await getPublishedPosts()).slice(0, 3);
       >
         <a
           href="/"
+          data-i18n-href="homeHref"
           class="hover-lift press inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-contrast shadow-soft transition hover:shadow-lift focus-visible:ring-4 focus-visible:ring-ring"
         >
           <Icon name="arrow-left" size={16} />
-          Back home
+          <span data-i18n="backHome">{en.backHome}</span>
         </a>
         <a
           href="/blog/"
+          data-i18n-href="readBlogHref"
           class="hover-lift press inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-fg shadow-soft transition hover:border-accent/40 hover:text-accent focus-visible:ring-4 focus-visible:ring-ring"
         >
           <Icon name="book" size={16} />
-          Read the blog
+          <span data-i18n="readBlog">{en.readBlog}</span>
         </a>
       </div>
 
@@ -96,8 +113,9 @@ const recent = (await getPublishedPosts()).slice(0, 3);
           <h2
             id="recent-heading"
             class="text-xs font-semibold tracking-widest text-subtle uppercase"
+            data-i18n="recent"
           >
-            Or try a recent post
+            {en.recent}
           </h2>
           <ul class="mt-3 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-soft">
             {recent.map((post) => (
@@ -132,10 +150,33 @@ const recent = (await getPublishedPosts()).slice(0, 3);
   </section>
 </BaseLayout>
 
+<script type="application/json" id="nf-strings" set:html={JSON.stringify(translations)} />
 <script>
   document.addEventListener('astro:page-load', () => {
     const target = document.querySelector<HTMLElement>('[data-missing-path]');
     if (target) target.textContent = window.location.pathname;
+
+    // Swap 404 copy to the language of the URL prefix (/zh/..., /de/...)
+    const match = window.location.pathname.match(/^\/([a-z]{2})(\/|$)/);
+    const lang = match?.[1];
+    if (!lang || lang === 'en') return;
+    const el = document.getElementById('nf-strings');
+    if (!el?.textContent) return;
+    try {
+      const strings = JSON.parse(el.textContent)[lang];
+      if (!strings) return;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((node) => {
+        const value = strings[node.dataset.i18n ?? ''];
+        if (value) node.textContent = value;
+      });
+      document.querySelectorAll<HTMLAnchorElement>('[data-i18n-href]').forEach((node) => {
+        const value = strings[node.dataset.i18nHref ?? ''];
+        if (value) node.href = value;
+      });
+    } catch {
+      /* keep English */
+    }
   });
 </script>
 

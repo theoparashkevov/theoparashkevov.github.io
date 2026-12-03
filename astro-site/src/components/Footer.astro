@@ -1,14 +1,22 @@
 ---
 import Icon from './Icon.astro';
-import { AUTHOR, NAV_LINKS, SITE_TAGLINE, SOCIAL_LINKS } from '../consts';
+import { AUTHOR, SOCIAL_LINKS } from '../consts';
+import { getNavLinks, localizedPath, useTranslations, type Lang } from '../i18n/utils';
 
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const navLinks = getNavLinks(lang);
 const year = new Date().getFullYear();
 ---
 
 <footer class="mt-24 border-t border-border bg-surface/60">
   <div class="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
     <div class="max-w-sm">
-      <a href="/" class="group inline-flex items-center gap-3 rounded-lg">
+      <a href={localizedPath(lang, '/')} class="group inline-flex items-center gap-3 rounded-lg">
         <span
           class="footer-monogram inline-flex size-9 items-center justify-center rounded-xl text-sm font-bold tracking-tight text-accent-contrast"
           aria-hidden="true"
@@ -19,15 +27,13 @@ const year = new Date().getFullYear();
           {AUTHOR.name}
         </span>
       </a>
-      <p class="mt-4 text-sm leading-relaxed text-muted">
-        {SITE_TAGLINE} writing about scalable systems, AI, and the craft of building software.
-      </p>
+      <p class="mt-4 text-sm leading-relaxed text-muted">{t.footer.tagline}</p>
     </div>
 
-    <nav aria-label="Footer">
-      <h2 class="text-xs font-semibold tracking-wider text-subtle uppercase">Explore</h2>
+    <nav aria-label={t.a11y.footerNav}>
+      <h2 class="text-xs font-semibold tracking-wider text-subtle uppercase">{t.footer.explore}</h2>
       <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm md:grid-cols-1">
-        {NAV_LINKS.map((link) => (
+        {navLinks.map((link) => (
           <li>
             <a
               href={link.href}
@@ -41,7 +47,7 @@ const year = new Date().getFullYear();
     </nav>
 
     <div>
-      <h2 class="text-xs font-semibold tracking-wider text-subtle uppercase">Connect</h2>
+      <h2 class="text-xs font-semibold tracking-wider text-subtle uppercase">{t.footer.connect}</h2>
       <ul class="mt-4 flex flex-wrap gap-2">
         {SOCIAL_LINKS.map((social) => {
           const external = social.href.startsWith('http');
@@ -68,7 +74,7 @@ const year = new Date().getFullYear();
       <p>
         © {year} {AUTHOR.name}.{' '}
         <span>
-          Built with{' '}
+          {t.footer.builtWith}{' '}
           <a
             href="https://astro.build"
             class="link-underline font-medium text-muted transition-colors duration-200 hover:text-accent"
@@ -84,7 +90,7 @@ const year = new Date().getFullYear();
         class="back-to-top group inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-muted transition-colors duration-200 hover:bg-surface-2 hover:text-fg"
         data-back-to-top
       >
-        Back to top
+        {t.footer.backToTop}
         <Icon
           name="arrow-up"
           size={14}

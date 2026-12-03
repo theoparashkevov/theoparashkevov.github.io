@@ -1,22 +1,25 @@
 ---
 import Icon from '../Icon.astro';
 import type { SectionLink } from './data';
+import { usePageTranslations, type Lang } from '../../i18n/utils';
 
 export interface Props {
   sections: SectionLink[];
+  lang: Lang;
 }
 
-const { sections } = Astro.props;
+const { sections, lang } = Astro.props;
+const t = usePageTranslations(lang).about;
 ---
 
 <nav
-  aria-label="On this page"
+  aria-label={t.onThisPage}
   class="sticky top-16 z-40 -mx-5 border-b border-border bg-bg/85 px-5 backdrop-blur sm:-mx-8 sm:px-8 lg:top-24 lg:mx-0 lg:self-start lg:border-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none"
   data-section-nav
 >
   <p class="mb-3 hidden items-center gap-2 text-xs font-semibold tracking-wider text-subtle uppercase lg:flex">
     <Icon name="list" size={14} />
-    On this page
+    {t.onThisPage}
   </p>
   <ul
     class="no-scrollbar -mx-1 flex gap-1 overflow-x-auto py-2.5 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:border-l lg:border-border lg:py-0"
@@ -40,7 +43,7 @@ const { sections } = Astro.props;
     class="mt-6 hidden items-center gap-1.5 text-xs font-medium text-subtle transition-colors hover:text-accent lg:inline-flex"
   >
     <Icon name="arrow-up" size={14} />
-    Back to top
+    {t.backToTop}
   </a>
 </nav>
 

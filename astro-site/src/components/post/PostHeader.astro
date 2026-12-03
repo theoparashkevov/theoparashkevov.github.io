@@ -3,13 +3,16 @@ import Icon from '../Icon.astro';
 import { AUTHOR } from '../../consts';
 import type { Post } from '../../lib/posts';
 import { formatDate, slugify, transitionName } from '../../lib/posts';
+import { localizedPath, useTranslations, type Lang } from '../../i18n/utils';
 
 export interface Props {
   post: Post;
   minutes: number;
+  lang: Lang;
 }
 
-const { post, minutes } = Astro.props;
+const { post, minutes, lang } = Astro.props;
+const t = useTranslations(lang);
 const { title, description, pubDate, updatedDate, heroImage, heroAlt, categories, author } =
   post.data;
 const showUpdated = updatedDate && updatedDate.getTime() !== pubDate.getTime();
@@ -18,11 +21,11 @@ const showUpdated = updatedDate && updatedDate.getTime() !== pubDate.getTime();
 <header class="post-header">
   <div class="max-w-4xl">
     {categories.length > 0 && (
-      <ul class="flex flex-wrap gap-2" aria-label="Categories" data-reveal="fade">
+      <ul class="flex flex-wrap gap-2" aria-label={t.a11y.categories} data-reveal="fade">
         {categories.map((category) => (
           <li>
             <a
-              href={`/blog/category/${slugify(category)}/`}
+              href={localizedPath(lang, `/blog/category/${slugify(category)}/`)}
               class="inline-flex items-center rounded-full border border-accent/20 bg-accent-soft px-3 py-1 text-xs font-semibold tracking-wide text-accent uppercase transition-[color,background-color,border-color,scale] duration-200 hover:border-accent/50 hover:bg-accent hover:text-accent-contrast active:scale-95"
             >
               {category}
@@ -67,18 +70,20 @@ const showUpdated = updatedDate && updatedDate.getTime() !== pubDate.getTime();
       <span class="hidden h-4 w-px bg-border sm:block" aria-hidden="true"></span>
       <span class="inline-flex items-center gap-1.5">
         <Icon name="calendar" size={16} class="text-subtle" />
-        <span class="sr-only">Published</span>
-        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        <span class="sr-only">{t.post.published}</span>
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate, 'long', lang)}</time>
       </span>
       {showUpdated && (
         <span class="inline-flex items-center gap-1.5">
-          <span class="text-subtle">Updated</span>
-          <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+          <span class="text-subtle">{t.post.updated}</span>
+          <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate, 'long', lang)}</time>
         </span>
       )}
       <span class="inline-flex items-center gap-1.5">
         <Icon name="clock" size={16} class="text-subtle" />
-        <span>{minutes} min read</span>
+        <span>
+          {minutes} {t.common.minRead}
+        </span>
       </span>
     </div>
   </div>

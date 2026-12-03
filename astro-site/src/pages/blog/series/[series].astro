@@ -1,19 +1,23 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import BlogHeader from '../../../components/blog/BlogHeader.astro';
-import PostArchive from '../../../components/blog/PostArchive.astro';
-import { getSeriesList, postsInSeries } from '../../../components/blog/series';
-import { getPublishedPosts } from '../../../lib/posts';
+import SeriesPage from '../../../components/pages/SeriesPage.astro';
+import { getSeriesList } from '../../../components/blog/series';
+import { getLocalizedPosts, type LocalizedPost } from '../../../lib/posts';
+import { slugify } from '../../../lib/posts';
 
 export const getStaticPaths = (async () => {
-  const posts = await getPublishedPosts();
-  const series = getSeriesList(posts);
+  const posts = await getLocalizedPosts('en');
+  const series = getSeriesList(posts.map((item) => item.post));
   return series.map((item) => ({
     params: { series: item.slug },
     props: {
       series: item,
-      posts: postsInSeries(posts, item.slug),
+      posts: posts
+        .filter(
+          (post): post is LocalizedPost =>
+            !!post.post.data.series && slugify(post.post.data.series) === item.slug
+        )
+        .sort((a, b) => (a.post.data.seriesOrder ?? 0) - (b.post.data.seriesOrder ?? 0)),
     },
   }));
 }) satisfies GetStaticPaths;
@@ -21,23 +25,4 @@ export const getStaticPaths = (async () => {
 const { series, posts } = Astro.props;
 ---
 
-<BaseLayout
-  title={`${series.name} series`}
-  description={`${series.count}-part series by Teo Parashkevov: ${series.name}.`}
->
-  <div class="container-page py-14 sm:py-20">
-    <BlogHeader
-      eyebrow="Series"
-      title={series.name}
-      count={posts.length}
-      backHref="/blog/"
-      backLabel="All posts"
-    >
-      {`A multi-part story, in order. ${posts.length} parts, newest last.`}
-    </BlogHeader>
-
-    <div class="mt-14">
-      <PostArchive posts={posts} />
-    </div>
-  </div>
-</BaseLayout>
+<SeriesPage lang="en" series={series} posts={posts} />

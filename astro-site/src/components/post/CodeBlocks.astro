@@ -1,5 +1,28 @@
 ---
 import Icon from '../Icon.astro';
+import { defaultLang, useTranslations, type Lang } from '../../i18n/utils';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang).code;
+
+// Read by src/scripts/code-blocks.ts to localize the copy/expand buttons and panel
+const strings = {
+  copy: t.copy,
+  copied: t.copied,
+  failed: t.failed,
+  expand: t.expand,
+  copiedStatus: t.copiedStatus,
+  failedStatus: t.failedStatus,
+  copyAria: t.copyAria,
+  expandAria: t.expandAria,
+  codeLabel: t.codeLabel,
+  snippet: t.snippet,
+  codeAria: t.codeAria,
+};
 ---
 
 <div class="cb-assets" hidden>
@@ -14,26 +37,27 @@ import Icon from '../Icon.astro';
   </template>
 </div>
 
+<script type="application/json" id="cb-strings" set:html={JSON.stringify(strings)} />
 <p id="cb-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 
 <dialog id="cb-panel" class="cb-panel not-prose" aria-labelledby="cb-panel-title">
   <div class="cb-panel-inner">
     <div class="cb-panel-header">
       <div class="cb-panel-heading">
-        <span class="cb-panel-lang">Code</span>
+        <span class="cb-panel-lang">{t.codeLabel}</span>
         <h2 id="cb-panel-title" class="cb-panel-title">
-          Code
+          {t.codeLabel}
         </h2>
       </div>
       <div class="cb-panel-actions">
-        <button type="button" class="cb-btn cb-btn-copy press" aria-label="Copy code">
+        <button type="button" class="cb-btn cb-btn-copy press" aria-label={t.copyCode}>
           <Icon name="copy" size={15} />
-          <span class="cb-btn-text">Copy</span>
+          <span class="cb-btn-text">{t.copy}</span>
         </button>
         <button
           type="button"
           class="cb-btn cb-btn-icon cb-panel-close press"
-          aria-label="Close code panel"
+          aria-label={t.closePanel}
         >
           <Icon name="x" size={18} />
         </button>
