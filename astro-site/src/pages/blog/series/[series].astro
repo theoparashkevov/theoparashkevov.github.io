@@ -12,12 +12,12 @@ export const getStaticPaths = (async () => {
     params: { series: item.slug },
     props: {
       series: item,
-      posts: posts.filter(
-        (post): post is LocalizedPost =>
-          !!post.post.data.series && slugify(post.post.data.series) === item.slug
-      ).sort(
-        (a, b) => (a.post.data.seriesOrder ?? 0) - (b.post.data.seriesOrder ?? 0)
-      ),
+      posts: posts
+        .filter(
+          (post): post is LocalizedPost =>
+            !!post.post.data.series && slugify(post.post.data.series) === item.slug
+        )
+        .sort((a, b) => (a.post.data.seriesOrder ?? 0) - (b.post.data.seriesOrder ?? 0)),
     },
   }));
 }) satisfies GetStaticPaths;

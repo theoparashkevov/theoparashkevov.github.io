@@ -107,19 +107,35 @@ const en = {
         title: 'Data Science & Machine Learning',
         summary:
           'Python with NumPy for numerical work, Pandas for data manipulation and scikit-learn for machine learning: a streamlined workflow to preprocess and explore data, then train and evaluate predictive models.',
-        itemDescriptions: ['Programming', 'Data science framework', 'Data science framework', 'ML framework'],
+        itemDescriptions: [
+          'Programming',
+          'Data science framework',
+          'Data science framework',
+          'ML framework',
+        ],
       },
       {
         title: 'Generative AI & LLMs',
         summary:
           'Large language model applications: LLM APIs, agent frameworks and local models for retrieval-augmented generation over vector databases such as pgvector, function calling and structured output.',
-        itemDescriptions: ['LLM API', 'Agent & LLM framework', 'Local LLM runtime', 'Transformers & models'],
+        itemDescriptions: [
+          'LLM API',
+          'Agent & LLM framework',
+          'Local LLM runtime',
+          'Transformers & models',
+        ],
       },
       {
         title: 'Machine Learning & Forecasting',
         summary:
           'Deep learning and gradient-boosted models for prediction and forecasting, plus MLOps tooling to track experiments and serve models reliably in production.',
-        itemDescriptions: ['Deep learning framework', 'Deep learning framework', 'Gradient boosting', 'MLOps & experiment tracking', 'faster-whisper · VAD · diarization'],
+        itemDescriptions: [
+          'Deep learning framework',
+          'Deep learning framework',
+          'Gradient boosting',
+          'MLOps & experiment tracking',
+          'faster-whisper · VAD · diarization',
+        ],
       },
       {
         title: 'APIs & Backend',
@@ -131,7 +147,14 @@ const en = {
         title: 'Web Development',
         summary:
           'Django on the backend with HTML5 and CSS3 on the front end, complemented by Selenium for automated testing and web scraping.',
-        itemDescriptions: ['Python web framework', 'Web scraping & testing', 'Markup language', 'Styling language', 'Typed JavaScript', 'Extensions · tabCapture · AudioWorklet'],
+        itemDescriptions: [
+          'Python web framework',
+          'Web scraping & testing',
+          'Markup language',
+          'Styling language',
+          'Typed JavaScript',
+          'Extensions · tabCapture · AudioWorklet',
+        ],
       },
       {
         title: 'Object-oriented & Functional Programming',
@@ -149,31 +172,63 @@ const en = {
         title: 'DevOps & CI/CD',
         summary:
           'Automated pipelines and container orchestration for building, testing and deploying reliably: CI with GitHub Actions, Kubernetes for orchestration and Nginx as a reverse proxy and ingress.',
-        itemDescriptions: ['CI/CD pipelines', 'Container orchestration', 'Reverse proxy & ingress', 'Git hosting & CI'],
+        itemDescriptions: [
+          'CI/CD pipelines',
+          'Container orchestration',
+          'Reverse proxy & ingress',
+          'Git hosting & CI',
+        ],
       },
       {
         title: 'Self-hosted Infrastructure & Platforms',
         summary:
           'The platforms I run and maintain myself: lightweight Kubernetes with k3s and containerd on Proxmox VE hypervisors, load balancing with MetalLB, service discovery with CoreDNS, secure remote access over OpenVPN, TLS via Let\u2019s Encrypt and a private container registry with Harbor.',
-        itemDescriptions: ['Lightweight Kubernetes', 'Container runtime', 'Virtualization platform', 'Load balancer', 'Service discovery & DNS', 'VPN & remote access', 'TLS certificates', 'Container registry'],
+        itemDescriptions: [
+          'Lightweight Kubernetes',
+          'Container runtime',
+          'Virtualization platform',
+          'Load balancer',
+          'Service discovery & DNS',
+          'VPN & remote access',
+          'TLS certificates',
+          'Container registry',
+        ],
       },
       {
         title: 'Enterprise & Manufacturing Integrations',
         summary:
           'Integrating AI and data systems with enterprise environments: Microsoft 365 collaboration suites, identity and access management with Active Directory, and shop-floor connectivity through OPC UA, ERP and MES systems — down to production formats such as MPR, DXF and BHX.',
-        itemDescriptions: ['SharePoint · Exchange · Teams', 'Collaboration & comms', 'Identity & access (Entra)', 'Industrial interoperability', 'ERP & MES integration', 'MPR / DXF / BHX formats'],
+        itemDescriptions: [
+          'SharePoint · Exchange · Teams',
+          'Collaboration & comms',
+          'Identity & access (Entra)',
+          'Industrial interoperability',
+          'ERP & MES integration',
+          'MPR / DXF / BHX formats',
+        ],
       },
       {
         title: 'Core Development & Tooling',
         summary:
           'Day-to-day languages, environments and tools beyond the ML stack: systems and CLI work in Go and the fish shell, terminal editors from VS Code over Remote-SSH to Neovim and Emacs, and Herdr for running coding agents that keep working in the background.',
-        itemDescriptions: ['Systems programming', 'Shell scripting', 'Editor · Remote-SSH', 'Terminal editor', 'Terminal editor', 'Agent runtime'],
+        itemDescriptions: [
+          'Systems programming',
+          'Shell scripting',
+          'Editor · Remote-SSH',
+          'Terminal editor',
+          'Terminal editor',
+          'Agent runtime',
+        ],
       },
       {
         title: 'Database Design & Management',
         summary:
           'Relational databases such as PostgreSQL and MySQL: scalable, efficient storage and retrieval that gives data-driven applications a reliable foundation.',
-        itemDescriptions: ['Database management system', 'Database management system', 'Cloud data warehouse'],
+        itemDescriptions: [
+          'Database management system',
+          'Database management system',
+          'Cloud data warehouse',
+        ],
       },
       {
         title: 'Cloud',
@@ -191,7 +246,14 @@ const en = {
         title: 'System Administration & Networking',
         summary:
           'Linux, with Debian as a stable distribution and Bash for automation, plus CMake and GCC for building and compiling, and SSH for remote access.',
-        itemDescriptions: ['Operating system', 'Linux distribution', 'Shell scripting', 'Build system', 'Compiler', 'Remote access'],
+        itemDescriptions: [
+          'Operating system',
+          'Linux distribution',
+          'Shell scripting',
+          'Build system',
+          'Compiler',
+          'Remote access',
+        ],
       },
     ],
     journeyEyebrow: 'Education & experience',
@@ -583,13 +645,24 @@ const zh: PageStrings = {
         title: '生成式 AI 与大语言模型',
         summary:
           '大语言模型应用：LLM API、智能体框架与本地模型，用于基于 pgvector 等向量数据库的检索增强生成（RAG）、函数调用与结构化输出。',
-        itemDescriptions: ['LLM API', '智能体与 LLM 框架', '本地 LLM 运行时', 'Transformers 与模型'],
+        itemDescriptions: [
+          'LLM API',
+          '智能体与 LLM 框架',
+          '本地 LLM 运行时',
+          'Transformers 与模型',
+        ],
       },
       {
         title: '机器学习与预测',
         summary:
           '用于预测与预报的深度学习和梯度提升模型，辅以 MLOps 工具，跟踪实验并在生产环境中可靠地提供模型服务。',
-        itemDescriptions: ['深度学习框架', '深度学习框架', '梯度提升', 'MLOps 与实验跟踪', 'faster-whisper · VAD · 说话人分离'],
+        itemDescriptions: [
+          '深度学习框架',
+          '深度学习框架',
+          '梯度提升',
+          'MLOps 与实验跟踪',
+          'faster-whisper · VAD · 说话人分离',
+        ],
       },
       {
         title: 'API 与后端',
@@ -599,8 +672,16 @@ const zh: PageStrings = {
       },
       {
         title: 'Web 开发',
-        summary: '后端使用 Django，前端使用 HTML5 与 CSS3，并辅以 Selenium 进行自动化测试与网页抓取。',
-        itemDescriptions: ['Python Web 框架', '网页抓取与测试', '标记语言', '样式语言', '类型化 JavaScript', '扩展 · tabCapture · AudioWorklet'],
+        summary:
+          '后端使用 Django，前端使用 HTML5 与 CSS3，并辅以 Selenium 进行自动化测试与网页抓取。',
+        itemDescriptions: [
+          'Python Web 框架',
+          '网页抓取与测试',
+          '标记语言',
+          '样式语言',
+          '类型化 JavaScript',
+          '扩展 · tabCapture · AudioWorklet',
+        ],
       },
       {
         title: '面向对象与函数式编程',
@@ -610,7 +691,8 @@ const zh: PageStrings = {
       },
       {
         title: '版本控制',
-        summary: '使用 Git 进行高效的分支与版本管理，使用 GitHub 进行协作工作流、代码审查、项目管理与 CI/CD。',
+        summary:
+          '使用 Git 进行高效的分支与版本管理，使用 GitHub 进行协作工作流、代码审查、项目管理与 CI/CD。',
         itemDescriptions: ['版本控制', '版本控制与 CI/CD'],
       },
       {
@@ -623,19 +705,42 @@ const zh: PageStrings = {
         title: '自托管基础设施与平台',
         summary:
           '我自己运行和维护的平台：在 Proxmox VE 虚拟化平台上用 k3s 和 containerd 运行轻量级 Kubernetes，用 MetalLB 做负载均衡，CoreDNS 做服务发现，OpenVPN 提供安全远程访问，Let’s Encrypt 签发 TLS 证书，Harbor 作为私有容器镜像仓库。',
-        itemDescriptions: ['轻量级 Kubernetes', '容器运行时', '虚拟化平台', '负载均衡器', '服务发现与 DNS', 'VPN 与远程访问', 'TLS 证书', '容器镜像仓库'],
+        itemDescriptions: [
+          '轻量级 Kubernetes',
+          '容器运行时',
+          '虚拟化平台',
+          '负载均衡器',
+          '服务发现与 DNS',
+          'VPN 与远程访问',
+          'TLS 证书',
+          '容器镜像仓库',
+        ],
       },
       {
         title: '企业与制造业集成',
         summary:
           '将 AI 与数据系统同企业环境集成：Microsoft 365 协作套件、基于 Active Directory 的身份与访问管理，以及通过 OPC UA、ERP 与 MES 系统打通车间——直至 MPR、DXF、BHX 等生产格式。',
-        itemDescriptions: ['SharePoint · Exchange · Teams', '协作与沟通', '身份与访问管理 (Entra)', '工业互操作', 'ERP 与 MES 集成', 'MPR / DXF / BHX 格式'],
+        itemDescriptions: [
+          'SharePoint · Exchange · Teams',
+          '协作与沟通',
+          '身份与访问管理 (Entra)',
+          '工业互操作',
+          'ERP 与 MES 集成',
+          'MPR / DXF / BHX 格式',
+        ],
       },
       {
         title: '核心开发与工具',
         summary:
           'ML 栈之外的日常语言、环境与工具：用 Go 和 fish shell 做系统与 CLI 工作，从 VS Code Remote-SSH 到 Neovim、Emacs 的终端编辑器，以及让编码智能体在后台持续运行的 Herdr。',
-        itemDescriptions: ['系统编程', 'Shell 脚本', '编辑器 · Remote-SSH', '终端编辑器', '终端编辑器', '智能体运行时'],
+        itemDescriptions: [
+          '系统编程',
+          'Shell 脚本',
+          '编辑器 · Remote-SSH',
+          '终端编辑器',
+          '终端编辑器',
+          '智能体运行时',
+        ],
       },
       {
         title: '数据库设计与管理',
@@ -645,7 +750,8 @@ const zh: PageStrings = {
       },
       {
         title: '云计算',
-        summary: '使用 Amazon Web Services 的计算、存储、数据库、机器学习等服务，在云端构建、部署和扩展应用。',
+        summary:
+          '使用 Amazon Web Services 的计算、存储、数据库、机器学习等服务，在云端构建、部署和扩展应用。',
         itemDescriptions: ['云平台'],
       },
       {
@@ -657,7 +763,14 @@ const zh: PageStrings = {
         title: '系统管理与网络',
         summary:
           'Linux 系统，以 Debian 作为稳定的发行版，用 Bash 实现自动化，加上 CMake 与 GCC 进行构建编译，以及 SSH 远程访问。',
-        itemDescriptions: ['操作系统', 'Linux 发行版', 'Shell 脚本', '构建系统', '编译器', '远程访问'],
+        itemDescriptions: [
+          '操作系统',
+          'Linux 发行版',
+          'Shell 脚本',
+          '构建系统',
+          '编译器',
+          '远程访问',
+        ],
       },
     ],
     journeyEyebrow: '教育与经历',
@@ -1042,19 +1155,35 @@ const de: PageStrings = {
         title: 'Data Science & Machine Learning',
         summary:
           'Python mit NumPy für numerische Berechnungen, Pandas für Datenmanipulation und scikit-learn für Machine Learning: ein straffer Workflow von der Datenaufbereitung und -exploration bis zum Training und Evaluieren von Modellen.',
-        itemDescriptions: ['Programmierung', 'Data-Science-Framework', 'Data-Science-Framework', 'ML-Framework'],
+        itemDescriptions: [
+          'Programmierung',
+          'Data-Science-Framework',
+          'Data-Science-Framework',
+          'ML-Framework',
+        ],
       },
       {
         title: 'Generative KI & LLMs',
         summary:
           'Anwendungen mit großen Sprachmodellen: LLM-APIs, Agent-Frameworks und lokale Modelle für Retrieval-Augmented Generation über Vektordatenbanken wie pgvector, Function Calling und strukturierte Ausgaben.',
-        itemDescriptions: ['LLM-API', 'Agent- & LLM-Framework', 'Lokale LLM-Runtime', 'Transformers & Modelle'],
+        itemDescriptions: [
+          'LLM-API',
+          'Agent- & LLM-Framework',
+          'Lokale LLM-Runtime',
+          'Transformers & Modelle',
+        ],
       },
       {
         title: 'Machine Learning & Forecasting',
         summary:
           'Deep-Learning- und Gradient-Boosting-Modelle für Prediction und Forecasting, plus MLOps-Tooling zum Tracken von Experimenten und zuverlässigen Bereitstellen von Modellen in Produktion.',
-        itemDescriptions: ['Deep-Learning-Framework', 'Deep-Learning-Framework', 'Gradient Boosting', 'MLOps & Experiment-Tracking', 'faster-whisper · VAD · Diarisierung'],
+        itemDescriptions: [
+          'Deep-Learning-Framework',
+          'Deep-Learning-Framework',
+          'Gradient Boosting',
+          'MLOps & Experiment-Tracking',
+          'faster-whisper · VAD · Diarisierung',
+        ],
       },
       {
         title: 'APIs & Backend',
@@ -1066,7 +1195,14 @@ const de: PageStrings = {
         title: 'Webentwicklung',
         summary:
           'Django im Backend, HTML5 und CSS3 im Frontend, ergänzt durch Selenium für automatisierte Tests und Web-Scraping.',
-        itemDescriptions: ['Python-Webframework', 'Web-Scraping & Testing', 'Auszeichnungssprache', 'Stylesheet-Sprache', 'Typisiertes JavaScript', 'Erweiterungen · tabCapture · AudioWorklet'],
+        itemDescriptions: [
+          'Python-Webframework',
+          'Web-Scraping & Testing',
+          'Auszeichnungssprache',
+          'Stylesheet-Sprache',
+          'Typisiertes JavaScript',
+          'Erweiterungen · tabCapture · AudioWorklet',
+        ],
       },
       {
         title: 'Objektorientierte & funktionale Programmierung',
@@ -1084,31 +1220,63 @@ const de: PageStrings = {
         title: 'DevOps & CI/CD',
         summary:
           'Automatisierte Pipelines und Container-Orchestrierung für zuverlässiges Bauen, Testen und Deployen: CI mit GitHub Actions, Kubernetes zur Orchestrierung und Nginx als Reverse Proxy und Ingress.',
-        itemDescriptions: ['CI/CD-Pipelines', 'Container-Orchestrierung', 'Reverse Proxy & Ingress', 'Git-Hosting & CI'],
+        itemDescriptions: [
+          'CI/CD-Pipelines',
+          'Container-Orchestrierung',
+          'Reverse Proxy & Ingress',
+          'Git-Hosting & CI',
+        ],
       },
       {
         title: 'Self-hosted Infrastruktur & Plattformen',
         summary:
           'Die Plattformen, die ich selbst betreibe und pflege: leichtgewichtiges Kubernetes mit k3s und containerd auf Proxmox-VE-Hypervisoren, Loadbalancing mit MetalLB, Service Discovery mit CoreDNS, sicherer Remote-Zugriff über OpenVPN, TLS via Let’s Encrypt und eine private Container-Registry mit Harbor.',
-        itemDescriptions: ['Leichtgewichtiges Kubernetes', 'Container-Runtime', 'Virtualisierungsplattform', 'Load Balancer', 'Service Discovery & DNS', 'VPN & Remote-Zugriff', 'TLS-Zertifikate', 'Container-Registry'],
+        itemDescriptions: [
+          'Leichtgewichtiges Kubernetes',
+          'Container-Runtime',
+          'Virtualisierungsplattform',
+          'Load Balancer',
+          'Service Discovery & DNS',
+          'VPN & Remote-Zugriff',
+          'TLS-Zertifikate',
+          'Container-Registry',
+        ],
       },
       {
         title: 'Enterprise- & Fertigungsintegrationen',
         summary:
           'Integration von KI- und Datensystemen in Unternehmensumgebungen: Microsoft-365-Kollaborationssuites, Identity- und Access-Management mit Active Directory und Shopfloor-Anbindung über OPC UA, ERP- und MES-Systeme — bis hin zu Produktionsformaten wie MPR, DXF und BHX.',
-        itemDescriptions: ['SharePoint · Exchange · Teams', 'Kollaboration & Kommunikation', 'Identity & Access (Entra)', 'Industrielle Interoperabilität', 'ERP- & MES-Integration', 'MPR- / DXF- / BHX-Formate'],
+        itemDescriptions: [
+          'SharePoint · Exchange · Teams',
+          'Kollaboration & Kommunikation',
+          'Identity & Access (Entra)',
+          'Industrielle Interoperabilität',
+          'ERP- & MES-Integration',
+          'MPR- / DXF- / BHX-Formate',
+        ],
       },
       {
         title: 'Kernentwicklung & Tooling',
         summary:
           'Alltägliche Sprachen, Umgebungen und Werkzeuge jenseits des ML-Stacks: System- und CLI-Arbeit in Go und der fish-Shell, Terminal-Editoren von VS Code über Remote-SSH bis Neovim und Emacs, und Herdr zum Ausführen von Coding-Agenten, die im Hintergrund weiterarbeiten.',
-        itemDescriptions: ['Systemprogrammierung', 'Shell-Skripting', 'Editor · Remote-SSH', 'Terminal-Editor', 'Terminal-Editor', 'Agent-Runtime'],
+        itemDescriptions: [
+          'Systemprogrammierung',
+          'Shell-Skripting',
+          'Editor · Remote-SSH',
+          'Terminal-Editor',
+          'Terminal-Editor',
+          'Agent-Runtime',
+        ],
       },
       {
         title: 'Datenbankdesign & -verwaltung',
         summary:
           'Relationale Datenbanken wie PostgreSQL und MySQL: skalierbare, effiziente Speicherung und Abfrage als zuverlässiges Fundament für datengetriebene Anwendungen.',
-        itemDescriptions: ['Datenbankmanagementsystem', 'Datenbankmanagementsystem', 'Cloud Data Warehouse'],
+        itemDescriptions: [
+          'Datenbankmanagementsystem',
+          'Datenbankmanagementsystem',
+          'Cloud Data Warehouse',
+        ],
       },
       {
         title: 'Cloud',
@@ -1126,7 +1294,14 @@ const de: PageStrings = {
         title: 'Systemadministration & Netzwerke',
         summary:
           'Linux mit Debian als stabiler Distribution und Bash für Automatisierung, dazu CMake und GCC zum Bauen und Kompilieren sowie SSH für Remote-Zugriff.',
-        itemDescriptions: ['Betriebssystem', 'Linux-Distribution', 'Shell-Skripting', 'Build-System', 'Compiler', 'Remote-Zugriff'],
+        itemDescriptions: [
+          'Betriebssystem',
+          'Linux-Distribution',
+          'Shell-Skripting',
+          'Build-System',
+          'Compiler',
+          'Remote-Zugriff',
+        ],
       },
     ],
     journeyEyebrow: 'Ausbildung & Erfahrung',
@@ -1357,7 +1532,8 @@ const de: PageStrings = {
     qrHeading: 'Meine Kontaktdaten speichern',
     qrBadge: 'Scannen & speichern',
     qrTitle: 'Füg mich zu deinen Kontakten hinzu',
-    qrText: 'Halte deine Handykamera auf den Code, um meine Kontaktdaten zu speichern – ganz ohne Tippen.',
+    qrText:
+      'Halte deine Handykamera auf den Code, um meine Kontaktdaten zu speichern – ganz ohne Tippen.',
     qrDownload: 'vCard herunterladen',
     waysAria: 'Möglichkeiten der Zusammenarbeit',
     elsewhereTitle: 'Anderswo finden',

@@ -12,11 +12,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang).publications;
 ---
 
-<BaseLayout
-  title={t.metaTitle}
-  description={t.metaDescription}
-  lang={lang}
->
+<BaseLayout title={t.metaTitle} description={t.metaDescription} lang={lang}>
   <section class="container-page pt-16 pb-10 sm:pt-24">
     <p
       class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted"

@@ -8,6 +8,16 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Before committing
+
+The Forgejo CI `test` job runs `astro check`, `eslint`, `prettier --check .` and `vitest`, in that order. Formatting is the most common failure — always run:
+
+```
+npm run format && npm run check && npm run lint && npm test
+```
+
+Never commit `dist/`, `.cache/`, or `node_modules/`.
+
 ## GitHub activity (Open Source page)
 
 The `/open-source/` page renders GitHub contribution data fetched at BUILD time
@@ -38,6 +48,7 @@ Privacy rules — do NOT relax these:
   REST endpoint only returns public repos by design.
 - The weekly scheduled rebuild in `.github/workflows/deploy.yml` exists only
   to refresh this data; the token there cannot see anything outside this repo.
+
 ## Internationalization
 
 The site is multilingual: English (default, unprefixed URLs), Chinese (`/zh/`), German (`/de/`). Before changing pages, components, or content, read `docs/handbook/i18n.md` and ADR-0013. Key rules:

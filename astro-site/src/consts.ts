@@ -40,7 +40,6 @@ export const AUTHOR_OCCUPATION = {
 
 // Main navigation links are localized — see getNavLinks() in src/i18n/utils.ts.
 
-
 export const SOCIAL_LINKS = [
   { label: 'GitHub', href: 'https://github.com/theoparashkevov', icon: 'github' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/teo-parashkevov/', icon: 'linkedin' },
