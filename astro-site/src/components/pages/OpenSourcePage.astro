@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import ActivityChart from '../open-source/ActivityChart.astro';
+import ContributionHeatmap from '../open-source/ContributionHeatmap.astro';
+import RepoCard from '../open-source/RepoCard.astro';
+import StatCard from '../open-source/StatCard.astro';
+import { loadGitHubActivity } from '../../lib/github';
+import { SOCIAL_LINKS } from '../../consts';
+import { dateLocale, format, localizedPath, useTranslations, type Lang } from '../../i18n/utils';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang).openSource;
+const github = SOCIAL_LINKS.find((link) => link.label === 'GitHub');
+const activity = await loadGitHubActivity();
+const generatedLabel = activity
+  ? new Date(activity.generatedAt).toLocaleDateString(dateLocale[lang], {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    })
+  : null;
+---
+
+<BaseLayout
+  title={t.metaTitle}
+  description={t.metaDescription}
+  lang={lang}
+>
+  <section class="container-page pt-16 pb-10 sm:pt-24">
+    <p
+      class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted"
+      data-reveal="fade"
+    >
+      <Icon name="code" size={14} class="text-accent" />
+      {t.badge}
+    </p>
+    <h1
+      class="mt-5 text-4xl font-bold tracking-tight text-fg sm:text-5xl"
+      data-reveal
+      style="--reveal-delay: 60ms"
+    >
+      <span class="text-gradient">{t.title}</span>
+    </h1>
+    <p
+      class="mt-4 max-w-2xl text-lg leading-relaxed text-muted"
+      data-reveal
+      style="--reveal-delay: 120ms"
+    >
+      {t.subtitle}
+    </p>
+  </section>
+
+  {activity ? (
+    <>
+      {activity.hasCalendar && (
+        <section class="container-page pb-16" aria-label={t.statContributions}>
+          <div
+            class="rounded-3xl border border-border bg-surface p-6 shadow-soft sm:p-8"
+            data-reveal="scale"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-lg font-semibold tracking-tight text-fg">
+                {format(t.contributionsLastYear, {
+                  count: activity.totals.contributionsYear.toLocaleString(),
+                })}
+              </h2>
+              <span class="text-xs text-subtle">{t.viaGithub}</span>
+            </div>
+            <div class="mt-6">
+              <ContributionHeatmap weeks={activity.calendar} />
+            </div>
+            <dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <StatCard
+                icon="sparkles"
+                value={activity.totals.contributionsYear.toLocaleString()}
+                label={t.statContributions}
+                hint={t.statLastYear}
+              />
+              <StatCard
+                icon="arrow-up"
+                value={activity.totals.streakDays}
+                label={t.statStreak}
+                hint={t.statCurrent}
+              />
+              <StatCard
+                icon="calendar"
+                value={activity.totals.activeDays}
+                label={t.statActiveDays}
+                hint={t.statLastYear}
+              />
+              <StatCard icon="github" value={activity.totals.repoCount} label={t.statRepos} />
+            </dl>
+          </div>
+        </section>
+      )}
+
+      {activity.hasCalendar && (
+        <section class="container-page pb-16" aria-label={t.perMonth}>
+          <div
+            class="rounded-3xl border border-border bg-surface p-6 shadow-soft sm:p-8"
+            data-reveal="scale"
+          >
+            <h2 class="text-lg font-semibold tracking-tight text-fg">{t.perMonth}</h2>
+            <div class="mt-6">
+              <ActivityChart monthly={activity.monthly} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section class="container-page pb-24" aria-label={t.repositories}>
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div data-reveal>
+            <h2 class="text-2xl font-semibold tracking-tight text-fg">{t.repositories}</h2>
+            <p class="mt-1 text-muted">{t.sortedByActivity}</p>
+          </div>
+          {generatedLabel && (
+            <span class="text-xs text-subtle">{format(t.dataFrom, { date: generatedLabel })}</span>
+          )}
+        </div>
+        <ul class="grid gap-6 md:grid-cols-2" data-reveal-stagger>
+          {activity.repos.map((repo) => (
+            <li data-reveal>
+              <RepoCard repo={repo} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  ) : (
+    <section class="container-page pb-24">
+      <div
+        class="relative overflow-hidden rounded-3xl border border-border bg-surface p-8 text-center shadow-soft sm:p-12"
+        data-reveal="scale"
+      >
+        <h2 class="text-2xl font-semibold tracking-tight text-fg">{t.unavailableTitle}</h2>
+        <p class="mx-auto mt-3 max-w-xl text-muted">
+          {t.unavailableText}
+        </p>
+        {github && (
+          <div class="mt-7">
+            <a
+              href={`${github.href}?tab=repositories`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="press group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-contrast shadow-soft transition-shadow duration-300 hover:shadow-lift"
+            >
+              <Icon name={github.icon} size={18} />
+              {t.viewRepos}
+              <span class="sr-only"> {t.opensNewTab}</span>
+              <Icon
+                name="external"
+                size={16}
+                class="transition-transform duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+              />
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {github && activity && (
+    <section class="container-page pb-24">
+      <div
+        class="relative overflow-hidden rounded-3xl border border-border bg-surface p-8 text-center shadow-soft sm:p-12"
+        data-reveal="scale"
+      >
+        <div
+          class="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-48 w-2/3 rounded-full bg-accent/15 blur-3xl"
+          aria-hidden="true"
+        ></div>
+        <h2 class="relative text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+          {t.moreTitle}
+        </h2>
+        <p class="relative mx-auto mt-3 max-w-xl text-muted">
+          {t.moreText}
+        </p>
+        <div class="relative mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={`${github.href}?tab=repositories`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="press group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-contrast shadow-soft transition-shadow duration-300 hover:shadow-lift"
+          >
+            <Icon name={github.icon} size={18} />
+            {t.viewAllRepos}
+            <span class="sr-only"> {t.opensNewTab}</span>
+            <Icon
+              name="external"
+              size={16}
+              class="transition-transform duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-none"
+            />
+          </a>
+          <a
+            href={localizedPath(lang, '/contact/')}
+            class="press group inline-flex items-center gap-2 rounded-xl border border-border bg-surface-2 px-5 py-3 text-sm font-semibold text-fg transition-colors duration-300 hover:border-accent/40 hover:text-accent"
+          >
+            {t.getInTouch}
+            <Icon
+              name="arrow-right"
+              size={16}
+              class="transition-transform duration-300 ease-out-expo group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+            />
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

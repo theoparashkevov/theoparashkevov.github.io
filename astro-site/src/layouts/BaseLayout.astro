@@ -8,14 +8,16 @@ import MorphFx from '../components/fx/MorphFx.astro';
 import Spotlight from '../components/fx/Spotlight.astro';
 import { rise } from '../lib/transitions';
 import type { Props as HeadProps } from '../components/BaseHead.astro';
+import { defaultLang, htmlLang, useTranslations, type Lang } from '../i18n/utils';
 
-export type Props = HeadProps & { mainClass?: string };
+export type Props = HeadProps & { mainClass?: string; lang?: Lang };
 
-const { mainClass = '', ...head } = Astro.props;
+const { mainClass = '', lang = defaultLang, ...head } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <!doctype html>
-<html lang="en" transition:name="root" transition:animate={rise()}>
+<html lang={htmlLang[lang]} transition:name="root" transition:animate={rise()}>
   <head>
     <script is:inline>
       (function () {
@@ -42,7 +44,7 @@ const { mainClass = '', ...head } = Astro.props;
         });
       })();
     </script>
-    <BaseHead {...head} />
+    <BaseHead {...head} lang={lang} />
     <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col">
@@ -51,13 +53,13 @@ const { mainClass = '', ...head } = Astro.props;
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-contrast"
     >
-      Skip to content
+      {t.a11y.skipToContent}
     </a>
-    <Header />
+    <Header lang={lang} />
     <main id="main" class:list={['flex-1', mainClass]}>
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
     <MorphFx />
     <Spotlight />
     <script>

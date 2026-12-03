@@ -1,12 +1,15 @@
 ---
 import AboutIcon from './AboutIcon.astro';
 import type { JourneyStep } from './data';
+import { usePageTranslations, type Lang } from '../../i18n/utils';
 
 export interface Props {
   steps: JourneyStep[];
+  lang: Lang;
 }
 
-const { steps } = Astro.props;
+const { steps, lang } = Astro.props;
+const t = usePageTranslations(lang).about;
 ---
 
 <div class="relative">
@@ -45,7 +48,7 @@ const { steps } = Astro.props;
             <div class="min-w-0 flex-1">
               <p class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide uppercase">
                 <span class:list={[step.kind === 'experience' ? 'text-accent-2' : 'text-accent']}>
-                  {step.kind === 'experience' ? 'Experience' : 'Education'}
+                  {step.kind === 'experience' ? t.journeyExperience : t.journeyEducation}
                 </span>
                 <span class="text-subtle" aria-hidden="true">
                   ·
@@ -75,7 +78,7 @@ const { steps } = Astro.props;
             <ul
               class="mt-4 flex flex-wrap gap-2"
               role="list"
-              aria-label={`Highlights: ${step.title}`}
+              aria-label={`${t.journeyHighlights}: ${step.title}`}
             >
               {step.highlights.map((highlight) => (
                 <li class="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
@@ -86,7 +89,7 @@ const { steps } = Astro.props;
           )}
           {step.people && (
             <p class="mt-4 text-sm text-muted">
-              <span class="font-medium text-fg">Close professional relations:</span>{' '}
+              <span class="font-medium text-fg">{t.journeyPeople}:</span>{' '}
               {step.people.map((person, index) => (
                 <>
                   <a

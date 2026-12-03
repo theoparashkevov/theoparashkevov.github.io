@@ -1,14 +1,15 @@
 ---
 import Icon from '../Icon.astro';
 import { SOCIAL_LINKS } from '../../consts';
+import { usePageTranslations, type Lang } from '../../i18n/utils';
 
-const DESCRIPTIONS: Record<string, string> = {
-  GitHub: 'Code and open-source work',
-  LinkedIn: 'Connect professionally',
-  YouTube: 'Talks and tutorials',
-  Email: 'The direct line',
-  RSS: 'Follow new posts',
-};
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = usePageTranslations(lang).contact;
+const DESCRIPTIONS: Record<string, string> = t.socialDescriptions;
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
@@ -37,7 +38,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
                   class="text-subtle transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
                 />
               )}
-              {external && <span class="sr-only">(opens in a new tab)</span>}
+              {external && <span class="sr-only">{t.opensNewTab}</span>}
             </span>
             {DESCRIPTIONS[link.label] && (
               <span class="block truncate text-xs text-muted">{DESCRIPTIONS[link.label]}</span>

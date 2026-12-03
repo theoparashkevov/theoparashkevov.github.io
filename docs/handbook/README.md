@@ -11,6 +11,7 @@ Documentation for working on the `theoparashkevov.github.io` repository: the per
 | --- | --- |
 | [architecture.md](architecture.md) | Repository layout, tech stack, routes, how the build turns Markdown into pages |
 | [content-pipeline.md](content-pipeline.md) | Writing posts: file names, front matter, images, math, code, drafts |
+| [i18n.md](i18n.md) | Languages (en/zh/de): translated posts, UI strings, language routing, adding a language |
 | [development.md](development.md) | Local setup, npm scripts, testing and code quality |
 | [deployment.md](deployment.md) | CI/CD, GitHub Pages, Forgejo CI, and the Forgejo → GitHub mirror |
 | [branching-strategy.md](branching-strategy.md) | `feature/*` → `development` → `main`, step by step |

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../PostCard.astro';
+import BlogHeader from '../blog/BlogHeader.astro';
+import CategoryFilter from '../blog/CategoryFilter.astro';
+import PostArchive from '../blog/PostArchive.astro';
+import EmptyState from '../blog/EmptyState.astro';
+import { getCategoryList } from '../blog/categories';
+import { getLocalizedPosts } from '../../lib/posts';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const posts = await getLocalizedPosts(lang);
+const categories = getCategoryList(posts);
+const [latest, ...rest] = posts;
+---
+
+<BaseLayout
+  title={t.blog.title}
+  description="Articles by Teo Parashkevov on machine learning, Python, distributed systems, and software engineering."
+  lang={lang}
+>
+  <div class="container-page py-14 sm:py-20">
+    <BlogHeader eyebrow={t.blog.eyebrow} title={t.blog.title} count={posts.length} lang={lang}>
+      {t.blog.subtitle}
+    </BlogHeader>
+
+    {categories.length > 0 && (
+      <div class="mt-10">
+        <CategoryFilter categories={categories} total={posts.length} lang={lang} />
+      </div>
+    )}
+
+    {latest ? (
+      <>
+        <div class="mt-12" data-reveal="scale">
+          <PostCard
+            post={latest.post}
+            slug={latest.slug}
+            fallback={latest.translationFallback}
+            featured
+            lang={lang}
+          />
+        </div>
+        {rest.length > 0 && (
+          <div class="mt-16 border-t border-border pt-14">
+            <PostArchive posts={rest} lang={lang} />
+          </div>
+        )}
+      </>
+    ) : (
+      <div class="mt-14">
+        <EmptyState lang={lang} />
+      </div>
+    )}
+  </div>
+</BaseLayout>

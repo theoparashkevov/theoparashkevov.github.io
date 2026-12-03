@@ -75,13 +75,57 @@ const LANGUAGE_NAMES: Record<string, string> = {
 
 type IconName = 'copy' | 'check' | 'maximize';
 
+interface CodeBlockStrings {
+  copy: string;
+  copied: string;
+  failed: string;
+  expand: string;
+  copiedStatus: string;
+  failedStatus: string;
+  copyAria: string;
+  expandAria: string;
+  codeLabel: string;
+  snippet: string;
+  codeAria: string;
+}
+
+const DEFAULT_STRINGS: CodeBlockStrings = {
+  copy: 'Copy',
+  copied: 'Copied',
+  failed: 'Failed',
+  expand: 'Expand',
+  copiedStatus: 'Code copied to clipboard',
+  failedStatus: 'Copy failed. Select the code and copy it manually.',
+  copyAria: 'Copy {language} code',
+  expandAria: 'Expand {language} code in side panel',
+  codeLabel: 'Code',
+  snippet: 'Code snippet {n}',
+  codeAria: '{language} code',
+};
+
+let strings = DEFAULT_STRINGS;
+
+function loadStrings() {
+  const el = document.getElementById('cb-strings');
+  if (!el?.textContent) return;
+  try {
+    strings = { ...DEFAULT_STRINGS, ...JSON.parse(el.textContent) };
+  } catch {
+    strings = DEFAULT_STRINGS;
+  }
+}
+
+function fmt(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (_, key) => String(vars[key] ?? ''));
+}
+
 const copyTimers = new WeakMap<HTMLButtonElement, number>();
 let panelTrigger: HTMLElement | null = null;
 let panelSource: HTMLPreElement | null = null;
 
 function languageLabel(lang: string | undefined): string {
   const key = (lang ?? '').trim().toLowerCase();
-  if (!key) return 'Code';
+  if (!key) return strings.codeLabel;
   return LANGUAGE_NAMES[key] ?? key.charAt(0).toUpperCase() + key.slice(1);
 }
 
@@ -105,8 +149,8 @@ function createButton(kind: 'copy' | 'expand', ariaLabel: string): HTMLButtonEle
   button.className = `cb-btn cb-btn-${kind} press`;
   button.setAttribute('aria-label', ariaLabel);
   button.dataset.cbAction = kind;
-  if (kind === 'copy') setButtonContent(button, 'copy', 'Copy');
-  else setButtonContent(button, 'maximize', 'Expand');
+  if (kind === 'copy') setButtonContent(button, 'copy', strings.copy);
+  else setButtonContent(button, 'maximize', strings.expand);
   return button;
 }
 
@@ -167,18 +211,18 @@ async function copyFrom(button: HTMLButtonElement, pre: HTMLPreElement) {
 
   if (ok) {
     button.classList.add('is-copied');
-    setButtonContent(button, 'check', 'Copied');
-    announce('Code copied to clipboard');
+    setButtonContent(button, 'check', strings.copied);
+    announce(strings.copiedStatus);
   } else {
-    setButtonContent(button, 'copy', 'Failed');
-    announce('Copy failed. Select the code and copy it manually.');
+    setButtonContent(button, 'copy', strings.failed);
+    announce(strings.failedStatus);
   }
 
   copyTimers.set(
     button,
     window.setTimeout(() => {
       button.classList.remove('is-copied');
-      setButtonContent(button, 'copy', 'Copy');
+      setButtonContent(button, 'copy', strings.copy);
       copyTimers.delete(button);
     }, COPY_RESET_MS)
   );
@@ -213,7 +257,7 @@ function openPanel(pre: HTMLPreElement, trigger: HTMLElement, title: string, lan
   clone.removeAttribute('data-cb-enhanced');
   clone.removeAttribute('id');
   clone.setAttribute('tabindex', '0');
-  clone.setAttribute('aria-label', `${language} code`);
+  clone.setAttribute('aria-label', fmt(strings.codeAria, { language }));
   body.replaceChildren(clone);
   titleEl.textContent = title;
   if (langEl) langEl.textContent = language;
@@ -223,7 +267,7 @@ function openPanel(pre: HTMLPreElement, trigger: HTMLElement, title: string, lan
     if (timer) window.clearTimeout(timer);
     copyTimers.delete(copyBtn);
     copyBtn.classList.remove('is-copied');
-    setButtonContent(copyBtn, 'copy', 'Copy');
+    setButtonContent(copyBtn, 'copy', strings.copy);
   }
 
   panelTrigger = trigger;
@@ -282,7 +326,7 @@ function enhance(pre: HTMLPreElement, root: Element, index: number) {
   }
 
   const language = languageLabel(pre.dataset.language);
-  const title = headingFor(pre, root) ?? `Code snippet ${index + 1}`;
+  const title = headingFor(pre, root) ?? fmt(strings.snippet, { n: index + 1 });
 
   const figure = document.createElement('div');
   figure.className = 'cb not-prose';
@@ -297,8 +341,8 @@ function enhance(pre: HTMLPreElement, root: Element, index: number) {
   const actions = document.createElement('div');
   actions.className = 'cb-actions';
 
-  const copyBtn = createButton('copy', `Copy ${language} code`);
-  const expandBtn = createButton('expand', `Expand ${language} code in side panel`);
+  const copyBtn = createButton('copy', fmt(strings.copyAria, { language }));
+  const expandBtn = createButton('expand', fmt(strings.expandAria, { language }));
   expandBtn.setAttribute('aria-haspopup', 'dialog');
   expandBtn.setAttribute('aria-expanded', 'false');
   expandBtn.setAttribute('aria-controls', 'cb-panel');
@@ -310,13 +354,15 @@ function enhance(pre: HTMLPreElement, root: Element, index: number) {
   figure.append(header, pre);
   pre.dataset.cbEnhanced = 'true';
   if (!pre.hasAttribute('tabindex')) pre.setAttribute('tabindex', '0');
-  if (!pre.hasAttribute('aria-label')) pre.setAttribute('aria-label', `${language} code`);
+  if (!pre.hasAttribute('aria-label'))
+    pre.setAttribute('aria-label', fmt(strings.codeAria, { language }));
 
   copyBtn.addEventListener('click', () => void copyFrom(copyBtn, pre));
   expandBtn.addEventListener('click', () => openPanel(pre, expandBtn, title, language));
 }
 
 export function initCodeBlocks() {
+  loadStrings();
   const panel = getPanel();
   if (panel) wirePanel(panel);
 

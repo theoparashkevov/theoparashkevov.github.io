@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SeriesPage from '../../../../components/pages/SeriesPage.astro';
+import { getSeriesList } from '../../../../components/blog/series';
+import { getLocalizedPosts, slugify, type LocalizedPost } from '../../../../lib/posts';
+import { routedLangs, type Lang } from '../../../../i18n/utils';
+
+export const getStaticPaths = (async () => {
+  const paths = [];
+  for (const lang of routedLangs) {
+    const posts = await getLocalizedPosts(lang);
+    const series = getSeriesList(posts.map((item) => item.post));
+    for (const item of series) {
+      paths.push({
+        params: { lang, series: item.slug },
+        props: {
+          series: item,
+          posts: posts
+            .filter(
+              (post): post is LocalizedPost =>
+                !!post.post.data.series && slugify(post.post.data.series) === item.slug
+            )
+            .sort((a, b) => (a.post.data.seriesOrder ?? 0) - (b.post.data.seriesOrder ?? 0)),
+        },
+      });
+    }
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { lang } = Astro.params as { lang: Lang };
+const { series, posts } = Astro.props;
+---
+
+<SeriesPage lang={lang} series={series} posts={posts} />

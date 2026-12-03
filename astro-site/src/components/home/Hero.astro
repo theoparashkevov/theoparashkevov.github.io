@@ -2,10 +2,17 @@
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import portrait from '../../assets/portrait-square.jpg';
-import { AUTHOR, SITE_TAGLINE, SOCIAL_LINKS } from '../../consts';
+import { AUTHOR, SOCIAL_LINKS } from '../../consts';
+import { localizedPath, useTranslations, type Lang } from '../../i18n/utils';
 
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 const socials = SOCIAL_LINKS.filter((link) => link.icon !== 'rss');
-const portraitAlt = `Portrait of ${AUTHOR.name}`;
+const portraitAlt = `${t.home.portraitAlt} ${AUTHOR.name}`;
 ---
 
 <section class="hero relative isolate overflow-hidden" aria-labelledby="hero-title">
@@ -19,7 +26,7 @@ const portraitAlt = `Portrait of ${AUTHOR.name}`;
             <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent-2 opacity-60 motion-reduce:animate-none"></span>
             <span class="relative inline-flex size-2 rounded-full bg-accent-2"></span>
           </span>
-          Writing about ML, Python &amp; software craft
+          {t.home.badge}
         </span>
       </p>
 
@@ -28,28 +35,26 @@ const portraitAlt = `Portrait of ${AUTHOR.name}`;
         class="enter mt-6 text-5xl leading-[1.05] font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl"
         style="--i: 1"
       >
-        Hi, I'm <span class="text-gradient">{AUTHOR.name}</span>
+        {t.home.greeting} <span class="text-gradient">{AUTHOR.name}</span>
       </h1>
 
       <p class="enter mt-5 text-lg font-semibold text-fg/80 sm:text-xl" style="--i: 2">
-        {SITE_TAGLINE}
+        {t.site.tagline}
       </p>
 
       <p
         class="enter mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg lg:mx-0"
         style="--i: 3"
       >
-        I design and build scalable software systems that put machine learning to work, from data
-        pipelines and model training to clean, production-ready Python. This is where I share what I
-        learn about AI, data and software engineering.
+        {t.home.intro}
       </p>
 
       <div class="enter mt-9 flex flex-wrap justify-center gap-3 lg:justify-start" style="--i: 4">
         <a
-          href="/blog/"
+          href={localizedPath(lang, '/blog/')}
           class="press group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast shadow-soft transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:shadow-lift"
         >
-          Read the blog
+          {t.home.readBlog}
           <Icon
             name="arrow-right"
             size={18}
@@ -57,17 +62,17 @@ const portraitAlt = `Portrait of ${AUTHOR.name}`;
           />
         </a>
         <a
-          href="/about/"
+          href={localizedPath(lang, '/about/')}
           class="press inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-fg shadow-soft transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent hover:shadow-lift"
         >
-          About me
+          {t.home.aboutMe}
         </a>
       </div>
 
       <ul
         class="enter mt-10 flex items-center justify-center gap-2.5 lg:justify-start"
         style="--i: 5"
-        aria-label="Social links"
+        aria-label={t.a11y.socialLinks}
       >
         {socials.map((link) => {
           const external = link.href.startsWith('http');
@@ -109,14 +114,14 @@ const portraitAlt = `Portrait of ${AUTHOR.name}`;
           aria-hidden="true"
         >
           <Icon name="sparkles" size={16} class="text-accent" />
-          Machine Learning
+          {t.home.chipMl}
         </span>
         <span
           class="chip chip-b absolute -right-4 bottom-8 inline-flex items-center gap-2 rounded-full border border-border bg-surface/85 px-3.5 py-2 text-xs font-semibold text-fg shadow-lift backdrop-blur sm:-right-10"
           aria-hidden="true"
         >
           <Icon name="code" size={16} class="text-accent-2" />
-          Senior Python
+          {t.home.chipPython}
         </span>
       </div>
     </div>

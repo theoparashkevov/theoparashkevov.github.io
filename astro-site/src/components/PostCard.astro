@@ -3,15 +3,22 @@ import Icon from './Icon.astro';
 import type { Post } from '../lib/posts';
 import { formatDate, postUrl, readingTime, transitionName } from '../lib/posts';
 import { categoryLabel } from './blog/categories';
+import { defaultLang, languageNames, useTranslations, type Lang } from '../i18n/utils';
 
 export interface Props {
   post: Post;
+  /** English post id used for the URL; defaults to post.id without a language prefix. */
+  slug?: string;
+  /** True when the card shows the English original because no translation exists. */
+  fallback?: boolean;
   featured?: boolean;
+  lang?: Lang;
 }
 
-const { post, featured = false } = Astro.props;
+const { post, slug, fallback = false, featured = false, lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
 const { title, description, pubDate, heroImage, heroAlt, categories } = post.data;
-const href = postUrl(post);
+const href = slug ? postUrl({ id: slug }, lang) : postUrl(post, lang);
 const minutes = readingTime(post.body);
 const category = categories[0] ? categoryLabel(categories[0]) : undefined;
 const TitleTag = featured ? 'h2' : 'h3';
@@ -65,7 +72,12 @@ const TitleTag = featured ? 'h2' : 'h3';
       {featured && (
         <span class="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-accent-contrast">
           <Icon name="sparkles" size={12} />
-          Latest
+          {t.home.latestBadge}
+        </span>
+      )}
+      {fallback && (
+        <span class="rounded-full bg-surface-2 px-2.5 py-1 text-subtle ring-1 ring-border ring-inset">
+          {languageNames[defaultLang]}
         </span>
       )}
       {category && (
@@ -110,19 +122,19 @@ const TitleTag = featured ? 'h2' : 'h3';
       <span class="inline-flex items-center gap-1.5">
         <Icon name="calendar" size={14} />
         <time datetime={pubDate.toISOString()}>
-          {formatDate(pubDate, featured ? 'long' : 'short')}
+          {formatDate(pubDate, featured ? 'long' : 'short', lang)}
         </time>
       </span>
       <span class="inline-flex items-center gap-1.5">
         <Icon name="clock" size={14} />
-        {minutes} min read
+        {minutes} {t.common.minRead}
       </span>
       {featured && (
         <span
           class="ml-auto hidden items-center gap-1 font-medium text-accent sm:inline-flex"
           aria-hidden="true"
         >
-          Read article
+          {t.home.readArticle}
           <Icon
             name="arrow-right"
             size={16}

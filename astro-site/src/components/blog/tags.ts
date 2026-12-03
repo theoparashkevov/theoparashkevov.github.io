@@ -1,4 +1,5 @@
-import { slugify, type Post } from '../../lib/posts';
+import { slugify, type LocalizedPost } from '../../lib/posts';
+import { defaultLang, localizedPath, type Lang } from '../../i18n/utils';
 
 export interface Tag {
   name: string;
@@ -6,11 +7,11 @@ export interface Tag {
   count: number;
 }
 
-export function getTagList(posts: Post[]): Tag[] {
+export function getTagList(items: LocalizedPost[]): Tag[] {
   const bySlug = new Map<string, Tag>();
-  for (const post of posts) {
+  for (const item of items) {
     const seen = new Set<string>();
-    for (const tag of post.data.tags) {
+    for (const tag of item.post.data.tags) {
       const slug = slugify(tag);
       if (!slug || seen.has(slug)) continue;
       seen.add(slug);
@@ -22,10 +23,10 @@ export function getTagList(posts: Post[]): Tag[] {
   return [...bySlug.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-export function postsWithTag(posts: Post[], slug: string): Post[] {
-  return posts.filter((post) => post.data.tags.some((tag) => slugify(tag) === slug));
+export function postsWithTag(items: LocalizedPost[], slug: string): LocalizedPost[] {
+  return items.filter((item) => item.post.data.tags.some((tag) => slugify(tag) === slug));
 }
 
-export function tagUrl(slug: string): string {
-  return `/blog/tag/${slug}/`;
+export function tagUrl(slug: string, lang: Lang = defaultLang): string {
+  return localizedPath(lang, `/blog/tag/${slug}/`);
 }

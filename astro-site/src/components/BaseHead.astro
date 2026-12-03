@@ -11,6 +11,16 @@ import {
   AUTHOR_OCCUPATION,
   SOCIAL_LINKS,
 } from '../consts';
+import {
+  defaultLang,
+  htmlLang,
+  languages,
+  localizedPath,
+  ogLocale,
+  stripLangPrefix,
+  useTranslations,
+  type Lang,
+} from '../i18n/utils';
 
 export interface Props {
   title?: string;
@@ -22,10 +32,10 @@ export interface Props {
   modifiedTime?: Date;
   tags?: string[];
   noindex?: boolean;
+  lang?: Lang;
 }
 
 const DEFAULT_IMAGE = '/og-default.jpg';
-const DEFAULT_IMAGE_ALT = `${SITE_TITLE} — ${SITE_TAGLINE}`;
 
 const {
   title,
@@ -37,6 +47,7 @@ const {
   modifiedTime,
   tags = [],
   noindex = false,
+  lang = defaultLang,
 } = Astro.props;
 
 const site = Astro.site ?? new URL(SITE_URL);
@@ -51,8 +62,20 @@ const fullTitle = title ? `${title} · ${SITE_TITLE}` : `${SITE_TITLE} · ${SITE
 const canonicalURL = new URL(canonicalPath(Astro.url.pathname), site).href;
 const isDefaultImage = !image;
 const imageURL = new URL(image ?? DEFAULT_IMAGE, site).href;
-const resolvedImageAlt = imageAlt ?? (isDefaultImage ? DEFAULT_IMAGE_ALT : (title ?? SITE_TITLE));
+const resolvedImageAlt =
+  imageAlt ??
+  (isDefaultImage
+    ? `${SITE_TITLE} — ${useTranslations(lang).site.tagline}`
+    : (title ?? SITE_TITLE));
 const rssURL = new URL('/rss.xml', site).href;
+
+// hreflang alternates: every page exists in every language (with English fallback)
+const { path: unprefixedPath } = stripLangPrefix(canonicalPath(Astro.url.pathname));
+const languageAlternates = languages.map((l) => ({
+  lang: htmlLang[l],
+  href: new URL(localizedPath(l, unprefixedPath), site).href,
+}));
+const xDefaultHref = new URL(localizedPath(defaultLang, unprefixedPath), site).href;
 
 const personId = `${siteRoot}#person`;
 const websiteId = `${siteRoot}#website`;
@@ -86,7 +109,7 @@ const website = {
   url: siteRoot,
   name: SITE_TITLE,
   description: SITE_DESCRIPTION,
-  inLanguage: 'en',
+  inLanguage: htmlLang[lang],
   author: { '@id': personId },
   publisher: { '@id': personId },
 };
@@ -101,7 +124,7 @@ const page =
         headline: title ?? SITE_TITLE,
         description,
         image: imageURL,
-        inLanguage: 'en',
+        inLanguage: htmlLang[lang],
         ...(publishedTime && { datePublished: publishedTime.toISOString() }),
         ...((modifiedTime ?? publishedTime) && {
           dateModified: (modifiedTime ?? publishedTime)!.toISOString(),
@@ -117,7 +140,7 @@ const page =
         url: canonicalURL,
         name: fullTitle,
         description,
-        inLanguage: 'en',
+        inLanguage: htmlLang[lang],
         isPartOf: { '@id': websiteId },
         about: { '@id': personId },
       };
@@ -148,10 +171,14 @@ const structuredData = {
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} — Blog`} href={rssURL} />
+{languageAlternates.map((alt) => (
+  <link rel="alternate" hreflang={alt.lang} href={alt.href} />
+))}
+<link rel="alternate" hreflang="x-default" href={xDefaultHref} />
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE_TITLE} />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={ogLocale[lang]} />
 {!noindex && <meta property="og:url" content={canonicalURL} />}
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />

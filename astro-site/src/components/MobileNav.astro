@@ -1,12 +1,17 @@
 ---
 import Icon from './Icon.astro';
-import { NAV_LINKS, SOCIAL_LINKS } from '../consts';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { SOCIAL_LINKS } from '../consts';
+import { getNavLinks, useTranslations, type Lang } from '../i18n/utils';
 
 export interface Props {
   isActive: (href: string) => boolean;
+  lang: Lang;
 }
 
-const { isActive } = Astro.props;
+const { isActive, lang } = Astro.props;
+const t = useTranslations(lang);
+const navLinks = getNavLinks(lang);
 const socials = SOCIAL_LINKS.filter((link) => link.icon !== 'rss');
 ---
 
@@ -16,8 +21,10 @@ const socials = SOCIAL_LINKS.filter((link) => link.icon !== 'rss');
     class="mobile-toggle press relative inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-surface-2 hover:text-fg"
     aria-expanded="false"
     aria-controls="mobile-nav-panel"
-    aria-label="Open menu"
+    aria-label={t.a11y.openMenu}
     data-mobile-toggle
+    data-label-open={t.a11y.openMenu}
+    data-label-close={t.a11y.closeMenu}
   >
     <Icon name="menu" size={22} class="mobile-icon mobile-icon-menu" />
     <Icon name="x" size={22} class="mobile-icon mobile-icon-close" />
@@ -32,12 +39,12 @@ const socials = SOCIAL_LINKS.filter((link) => link.icon !== 'rss');
   <nav
     id="mobile-nav-panel"
     class="mobile-panel absolute inset-x-0 top-full border-y border-border bg-bg/95 shadow-lift"
-    aria-label="Mobile"
+    aria-label={t.a11y.mobileNav}
     inert
     data-mobile-panel
   >
     <ul class="container-page flex flex-col gap-1 py-4">
-      {NAV_LINKS.map((link, index) => (
+      {navLinks.map((link, index) => (
         <li class="mobile-item" style={`--item-index: ${index}`}>
           <a
             href={link.href}
@@ -55,20 +62,23 @@ const socials = SOCIAL_LINKS.filter((link) => link.icon !== 'rss');
         </li>
       ))}
     </ul>
-    <div class="container-page flex items-center gap-2 border-t border-border py-4">
-      {socials.map((social) => {
-        const external = social.href.startsWith('http');
-        return (
-          <a
-            href={social.href}
-            class="inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-surface-2 hover:text-accent"
-            target={external ? '_blank' : undefined}
-            rel={external ? 'noopener noreferrer' : undefined}
-          >
-            <Icon name={social.icon} size={20} label={social.label} />
-          </a>
-        );
-      })}
+    <div class="container-page flex items-center justify-between gap-2 border-t border-border py-4">
+      <div class="flex items-center gap-2">
+        {socials.map((social) => {
+          const external = social.href.startsWith('http');
+          return (
+            <a
+              href={social.href}
+              class="inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-surface-2 hover:text-accent"
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+            >
+              <Icon name={social.icon} size={20} label={social.label} />
+            </a>
+          );
+        })}
+      </div>
+      <LanguageSwitcher lang={lang} />
     </div>
   </nav>
 </div>
@@ -156,7 +166,10 @@ const socials = SOCIAL_LINKS.filter((link) => link.icon !== 'rss');
     const { root, toggle, panel } = parts;
     root.toggleAttribute('data-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.setAttribute(
+      'aria-label',
+      (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? ''
+    );
     panel.inert = !open;
     if (open) {
       panel.querySelector<HTMLElement>('a[aria-current="page"], a')?.focus({ preventScroll: true });
