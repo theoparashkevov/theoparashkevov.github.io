@@ -8,6 +8,17 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Before committing
+
+The Forgejo CI `test` job runs `astro check`, `eslint`, `prettier --check .` and `vitest`, in that order. Formatting is the most common failure — always run:
+
+```
+npm run format && npm run check && npm run lint && npm test
+```
+
+Never commit `dist/`, `.cache/`, or `node_modules/`.
+
+
 ## GitHub activity (Open Source page)
 
 The `/open-source/` page renders GitHub contribution data fetched at BUILD time
