@@ -1,11 +1,22 @@
 ---
-import { NAV_LINKS, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
 import ThemeToggle from './ThemeToggle.astro';
 import MobileNav from './MobileNav.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { getNavLinks, localizedPath, useTranslations, type Lang } from '../i18n/utils';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const navLinks = getNavLinks(lang);
 
 const rawPath = Astro.url.pathname;
 const path = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const homePath = localizedPath(lang, '/');
+const isActive = (href: string) => (href === homePath ? path === homePath : path.startsWith(href));
 ---
 
 <header
@@ -15,9 +26,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 >
   <div class="container-page flex h-16 items-center justify-between gap-4">
     <a
-      href="/"
+      href={homePath}
       class="wordmark group flex items-center gap-3 rounded-lg"
-      aria-label={`${SITE_TITLE}, home`}
+      aria-label={`${SITE_TITLE}, ${t.a11y.home}`}
     >
       <span
         class="monogram inline-flex size-9 items-center justify-center rounded-xl text-sm font-bold tracking-tight text-accent-contrast shadow-soft"
@@ -31,9 +42,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </a>
 
     <div class="flex items-center gap-1 sm:gap-2">
-      <nav class="hidden md:block" aria-label="Main">
+      <nav class="hidden md:block" aria-label={t.a11y.mainNav}>
         <ul class="flex items-center gap-1 text-sm font-medium">
-          {NAV_LINKS.map((link) => {
+          {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
               <li>
@@ -61,8 +72,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         </ul>
       </nav>
       <span class="mx-1 hidden h-5 w-px bg-border md:block" aria-hidden="true"></span>
-      <ThemeToggle />
-      <MobileNav isActive={isActive} />
+      <div class="hidden md:block">
+        <LanguageSwitcher lang={lang} />
+      </div>
+      <span class="mx-1 hidden h-5 w-px bg-border md:block" aria-hidden="true"></span>
+      <ThemeToggle lang={lang} />
+      <MobileNav isActive={isActive} lang={lang} />
     </div>
   </div>
 </header>

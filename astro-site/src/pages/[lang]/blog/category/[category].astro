@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CategoryPage from '../../../../components/pages/CategoryPage.astro';
+import { getCategoryList, postsInCategory } from '../../../../components/blog/categories';
+import { getLocalizedPosts } from '../../../../lib/posts';
+import { routedLangs, type Lang } from '../../../../i18n/utils';
+
+export const getStaticPaths = (async () => {
+  const paths = [];
+  for (const lang of routedLangs) {
+    const posts = await getLocalizedPosts(lang);
+    const categories = getCategoryList(posts);
+    for (const category of categories) {
+      paths.push({
+        params: { lang, category: category.slug },
+        props: {
+          category,
+          categories,
+          total: posts.length,
+          posts: postsInCategory(posts, category.slug),
+        },
+      });
+    }
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { lang } = Astro.params as { lang: Lang };
+const { category, categories, total, posts } = Astro.props;
+---
+
+<CategoryPage lang={lang} category={category} categories={categories} total={total} posts={posts} />

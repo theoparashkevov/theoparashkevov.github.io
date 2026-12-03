@@ -1,13 +1,15 @@
 ---
 import PostCard from '../PostCard.astro';
-import type { Post } from '../../lib/posts';
+import type { LocalizedPost } from '../../lib/posts';
 import { groupByYear } from './categories';
+import { postCount, type Lang } from '../../i18n/utils';
 
 export interface Props {
-  posts: Post[];
+  posts: LocalizedPost[];
+  lang: Lang;
 }
 
-const { posts } = Astro.props;
+const { posts, lang } = Astro.props;
 const years = groupByYear(posts);
 ---
 
@@ -25,16 +27,19 @@ const years = groupByYear(posts);
           >
             {year}
           </h2>
-          <p class="text-sm font-medium text-subtle">
-            {`${yearPosts.length} ${yearPosts.length === 1 ? 'post' : 'posts'}`}
-          </p>
+          <p class="text-sm font-medium text-subtle">{postCount(lang, yearPosts.length)}</p>
           <span class="h-px flex-1 bg-border md:hidden" aria-hidden="true" />
         </div>
       </div>
       <ul class="grid gap-6 sm:grid-cols-2" data-reveal-stagger="90" role="list">
-        {yearPosts.map((post) => (
+        {yearPosts.map((item) => (
           <li data-reveal>
-            <PostCard post={post} />
+            <PostCard
+              post={item.post}
+              slug={item.slug}
+              fallback={item.translationFallback}
+              lang={lang}
+            />
           </li>
         ))}
       </ul>

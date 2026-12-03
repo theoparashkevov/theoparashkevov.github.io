@@ -1,13 +1,16 @@
 ---
 import Icon from '../Icon.astro';
 import { AUTHOR } from '../../consts';
+import { format, usePageTranslations, type Lang } from '../../i18n/utils';
 
 export interface Props {
   email?: string;
   class?: string;
+  lang: Lang;
 }
 
-const { email = AUTHOR.email, class: className } = Astro.props;
+const { email = AUTHOR.email, class: className, lang } = Astro.props;
+const t = usePageTranslations(lang).contact;
 ---
 
 <div
@@ -27,13 +30,20 @@ const { email = AUTHOR.email, class: className } = Astro.props;
     type="button"
     class="press relative ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:bg-accent-soft hover:text-accent focus-visible:ring-4 focus-visible:ring-ring data-[copied]:bg-accent-soft data-[copied]:text-accent"
     data-copy-email={email}
-    aria-label={`Copy email address ${email}`}
+    aria-label={format(t.copyAria, { email })}
+    data-label-copy={t.copy}
+    data-label-copied={t.copied}
+    data-label-manual={t.copyManually}
+    data-status-copied={t.copiedStatus}
+    data-status-failed={t.copyFailedStatus}
+    data-aria-copy={format(t.copyAria, { email })}
+    data-aria-copied={format(t.copiedAria, { email })}
   >
     <span class="copy-icon relative inline-flex size-4" aria-hidden="true">
       <Icon name="copy" size={16} class="icon-copy absolute inset-0" />
       <Icon name="check" size={16} class="icon-check absolute inset-0" />
     </span>
-    <span data-copy-label>Copy</span>
+    <span data-copy-label>{t.copy}</span>
   </button>
   <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
 </div>
@@ -108,24 +118,27 @@ const { email = AUTHOR.email, class: className } = Astro.props;
     const root = button.closest<HTMLElement>('[data-copy-email-root]');
     const label = button.querySelector<HTMLElement>('[data-copy-label]');
     const status = root?.querySelector<HTMLElement>('[data-copy-status]');
-    const email = button.dataset.copyEmail ?? '';
 
     button.toggleAttribute('data-copied', state === 'copied');
     root?.classList.toggle('copy-failed', state === 'failed');
     if (label)
       label.textContent =
-        state === 'copied' ? 'Copied!' : state === 'failed' ? 'Copy manually' : 'Copy';
+        state === 'copied'
+          ? (button.dataset.labelCopied ?? '')
+          : state === 'failed'
+            ? (button.dataset.labelManual ?? '')
+            : (button.dataset.labelCopy ?? '');
     if (status) {
       status.textContent =
         state === 'copied'
-          ? 'Email address copied to clipboard'
+          ? (button.dataset.statusCopied ?? '')
           : state === 'failed'
-            ? 'Copy failed. Select the email address to copy it manually.'
+            ? (button.dataset.statusFailed ?? '')
             : '';
     }
     button.setAttribute(
       'aria-label',
-      state === 'copied' ? `Copied ${email}` : `Copy email address ${email}`
+      state === 'copied' ? (button.dataset.ariaCopied ?? '') : (button.dataset.ariaCopy ?? '')
     );
 
     if (state === 'failed' && root) {

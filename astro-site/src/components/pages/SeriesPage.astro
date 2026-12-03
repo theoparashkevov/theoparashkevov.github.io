@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHeader from '../blog/BlogHeader.astro';
+import PostArchive from '../blog/PostArchive.astro';
+import type { Series } from '../blog/series';
+import type { LocalizedPost } from '../../lib/posts';
+import { format, localizedPath, useTranslations, type Lang } from '../../i18n/utils';
+
+export interface Props {
+  lang: Lang;
+  series: Series;
+  posts: LocalizedPost[];
+}
+
+const { lang, series, posts } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  title={format(t.blog.seriesPageTitle, { name: series.name })}
+  description={format(t.blog.seriesPageDescription, { count: series.count, name: series.name })}
+  lang={lang}
+>
+  <div class="container-page py-14 sm:py-20">
+    <BlogHeader
+      eyebrow={t.blog.seriesEyebrow}
+      title={series.name}
+      count={posts.length}
+      backHref={localizedPath(lang, '/blog/')}
+      backLabel={t.blog.allPosts}
+      lang={lang}
+    >
+      {format(t.blog.seriesDescription, { count: posts.length })}
+    </BlogHeader>
+
+    <div class="mt-14">
+      <PostArchive posts={posts} lang={lang} />
+    </div>
+  </div>
+</BaseLayout>

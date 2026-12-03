@@ -1,17 +1,20 @@
 ---
 import type { MarkdownHeading } from 'astro';
 import Icon from '../Icon.astro';
+import { defaultLang, useTranslations, type Lang } from '../../i18n/utils';
 
 export interface Props {
   headings: MarkdownHeading[];
   /** `both` renders the inline disclosure below lg and the sticky sidebar from lg up. */
   variant?: 'both' | 'inline' | 'sidebar';
   class?: string;
+  lang?: Lang;
 }
 
 type TocItem = MarkdownHeading & { children: MarkdownHeading[] };
 
-const { headings, variant = 'both', class: className } = Astro.props;
+const { headings, variant = 'both', class: className, lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
 
 const items = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 3);
 const tree: TocItem[] = [];
@@ -44,7 +47,7 @@ const indicatorClass =
   >
     <summary class="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3 text-sm select-none [&::-webkit-details-marker]:hidden">
       <Icon name="list" size={16} class="shrink-0 text-accent" />
-      <span class="shrink-0 font-semibold text-fg">On this page</span>
+      <span class="shrink-0 font-semibold text-fg">{t.post.onThisPage}</span>
       <span data-toc-current class="min-w-0 flex-1 truncate text-muted" aria-hidden="true"></span>
       <Icon
         name="chevron-down"
@@ -52,7 +55,7 @@ const indicatorClass =
         class="ml-auto shrink-0 text-subtle transition-transform duration-300 ease-out-expo group-open/toc:rotate-180"
       />
     </summary>
-    <nav aria-label="Table of contents" class="px-4 pb-4">
+    <nav aria-label={t.a11y.tableOfContents} class="px-4 pb-4">
       <div data-toc-rail class="relative">
         <span data-toc-indicator aria-hidden="true" class={indicatorClass}></span>
         <ul class="border-l border-border text-sm">
@@ -88,7 +91,7 @@ const indicatorClass =
   <nav
     data-toc
     data-toc-variant="sidebar"
-    aria-label="Table of contents"
+    aria-label={t.a11y.tableOfContents}
     class:list={[
       'toc-sidebar overscroll-contain py-1 pr-1 pl-1 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto',
       responsive && 'hidden lg:block',
@@ -97,7 +100,7 @@ const indicatorClass =
   >
     <p class="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wider text-subtle uppercase">
       <Icon name="list" size={14} />
-      On this page
+      {t.post.onThisPage}
     </p>
     <div data-toc-rail class="relative">
       <span data-toc-indicator aria-hidden="true" class={indicatorClass}></span>

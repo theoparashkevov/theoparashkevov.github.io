@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHeader from '../blog/BlogHeader.astro';
+import CategoryFilter from '../blog/CategoryFilter.astro';
+import PostArchive from '../blog/PostArchive.astro';
+import EmptyState from '../blog/EmptyState.astro';
+import type { Category } from '../blog/categories';
+import type { LocalizedPost } from '../../lib/posts';
+import { format, localizedPath, useTranslations, type Lang } from '../../i18n/utils';
+
+export interface Props {
+  lang: Lang;
+  category: Category;
+  categories: Category[];
+  total: number;
+  posts: LocalizedPost[];
+}
+
+const { lang, category, categories, total, posts } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  title={format(t.blog.categoryPageTitle, { category: category.name })}
+  description={format(t.blog.categoryPageDescription, {
+    count: category.count,
+    articles: category.count === 1 ? t.blog.article : t.blog.articles,
+    category: category.name,
+  })}
+  lang={lang}
+>
+  <div class="container-page py-14 sm:py-20">
+    <BlogHeader
+      eyebrow={t.blog.categoryEyebrow}
+      title={category.name}
+      count={posts.length}
+      backHref={localizedPath(lang, '/blog/')}
+      backLabel={t.blog.allPosts}
+      lang={lang}
+    >
+      {format(t.blog.categoryDescription, { category: category.name })}
+    </BlogHeader>
+
+    <div class="mt-10">
+      <CategoryFilter categories={categories} total={total} current={category.slug} lang={lang} />
+    </div>
+
+    <div class="mt-14">
+      {posts.length > 0 ? (
+        <PostArchive posts={posts} lang={lang} />
+      ) : (
+        <EmptyState
+          title={format(t.blog.emptyCategoryTitle, { category: category.name })}
+          message={t.blog.emptyCategoryMessage}
+          href={localizedPath(lang, '/blog/')}
+          linkLabel={t.blog.seeAllPosts}
+          lang={lang}
+        />
+      )}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../home/Hero.astro';
+import FocusAreas from '../home/FocusAreas.astro';
+import LatestPosts from '../home/LatestPosts.astro';
+import TopicsStrip from '../home/TopicsStrip.astro';
+import ContactCta from '../home/ContactCta.astro';
+import { getCategories, getLocalizedPosts } from '../../lib/posts';
+import type { Lang } from '../../i18n/utils';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const posts = await getLocalizedPosts(lang);
+const categories = getCategories(posts.map((item) => item.post));
+---
+
+<BaseLayout
+  description="Teo Parashkevov is a Machine Learning Engineer and Senior Python Developer. Read articles on machine learning, Python, data analysis and building scalable software systems."
+  lang={lang}
+>
+  <Hero lang={lang} />
+  <FocusAreas lang={lang} />
+  <LatestPosts posts={posts.slice(0, 4)} lang={lang} />
+  <TopicsStrip categories={categories} lang={lang} />
+  <ContactCta lang={lang} />
+</BaseLayout>

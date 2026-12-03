@@ -3,28 +3,31 @@ import Icon from '../Icon.astro';
 import type { Post } from '../../lib/posts';
 import { formatDate, postUrl, slugify } from '../../lib/posts';
 import { seriesUrl } from '../blog/series';
+import { format, localizedPath, useTranslations, type Lang } from '../../i18n/utils';
 
 export interface Props {
   post: Post;
   parts: Post[];
+  lang: Lang;
 }
 
-const { post, parts } = Astro.props;
+const { post, parts, lang } = Astro.props;
+const t = useTranslations(lang).series;
 const seriesName = post.data.series!;
 const index = parts.findIndex((part) => part.id === post.id);
 const current = index + 1;
 ---
 
 <nav
-  aria-label={`${seriesName} series`}
+  aria-label={format(t.seriesAria, { name: seriesName })}
   class="rounded-2xl border border-accent/20 bg-accent-soft p-5 shadow-soft"
   data-reveal
 >
   <p class="text-xs font-semibold tracking-wide text-subtle uppercase">
-    Part {current} of {parts.length}
+    {format(t.partOf, { current, total: parts.length })}
   </p>
   <a
-    href={seriesUrl(slugify(seriesName))}
+    href={localizedPath(lang, seriesUrl(slugify(seriesName)))}
     class="link-underline mt-1 inline-flex items-center gap-2 text-lg font-bold text-accent"
   >
     <Icon name="layers" size={18} />
@@ -46,7 +49,7 @@ const current = index + 1;
             </span>
           ) : (
             <a
-              href={postUrl(part)}
+              href={postUrl(part, lang)}
               class="group flex items-baseline gap-2.5 rounded-lg px-3 py-1.5 text-sm text-muted transition-colors duration-200 hover:bg-surface hover:text-fg"
             >
               <span class="shrink-0 font-mono text-xs text-subtle group-hover:text-accent">
@@ -57,7 +60,7 @@ const current = index + 1;
                 class="ml-auto shrink-0 text-xs text-subtle"
                 datetime={part.data.pubDate.toISOString()}
               >
-                {formatDate(part.data.pubDate, 'short')}
+                {formatDate(part.data.pubDate, 'short', lang)}
               </time>
             </a>
           )}

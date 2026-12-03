@@ -1,25 +1,28 @@
 ---
 import Icon from '../Icon.astro';
-import type { Post } from '../../lib/posts';
+import type { LocalizedPost } from '../../lib/posts';
 import { formatDate, postUrl, transitionName } from '../../lib/posts';
+import { useTranslations, type Lang } from '../../i18n/utils';
 
 export interface Props {
-  prev?: Post;
-  next?: Post;
+  prev?: LocalizedPost;
+  next?: LocalizedPost;
+  lang: Lang;
 }
 
-const { prev, next } = Astro.props;
+const { prev, next, lang } = Astro.props;
+const t = useTranslations(lang);
 const items = [
-  prev && { post: prev, label: 'Previous post', direction: 'prev' as const },
-  next && { post: next, label: 'Next post', direction: 'next' as const },
-].filter((item) => !!item);
+  prev && { item: prev, label: t.post.previousPost, direction: 'prev' as const },
+  next && { item: next, label: t.post.nextPost, direction: 'next' as const },
+].filter((entry) => !!entry);
 ---
 
 {items.length > 0 && (
-  <nav aria-label="More posts" class="grid gap-4 sm:grid-cols-2" data-reveal-stagger>
-    {items.map(({ post, label, direction }) => (
+  <nav aria-label={t.a11y.morePosts} class="grid gap-4 sm:grid-cols-2" data-reveal-stagger>
+    {items.map(({ item, label, direction }) => (
       <a
-        href={postUrl(post)}
+        href={postUrl({ id: item.slug }, lang)}
         rel={direction}
         data-reveal
         class:list={[
@@ -46,12 +49,12 @@ const items = [
         </span>
         <span
           class="text-base leading-snug font-semibold text-balance text-fg transition-colors duration-200 group-hover:text-accent"
-          transition:name={transitionName('title', post.id)}
+          transition:name={transitionName('title', item.post.id)}
         >
-          {post.data.title}
+          {item.post.data.title}
         </span>
-        <time class="text-xs text-muted" datetime={post.data.pubDate.toISOString()}>
-          {formatDate(post.data.pubDate, 'short')}
+        <time class="text-xs text-muted" datetime={item.post.data.pubDate.toISOString()}>
+          {formatDate(item.post.data.pubDate, 'short', lang)}
         </time>
       </a>
     ))}

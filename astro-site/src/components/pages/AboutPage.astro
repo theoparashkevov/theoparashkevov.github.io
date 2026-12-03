@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import AboutHero from '../about/AboutHero.astro';
+import AboutIcon from '../about/AboutIcon.astro';
+import AboutSection from '../about/AboutSection.astro';
+import Certifications from '../about/Certifications.astro';
+import SectionNav from '../about/SectionNav.astro';
+import SkillCard from '../about/SkillCard.astro';
+import TechGroup from '../about/TechGroup.astro';
+import Timeline from '../about/Timeline.astro';
+import {
+  getCertificationGroups,
+  getDomains,
+  getHardSkills,
+  getJourney,
+  getPrinciples,
+  getSections,
+  getSoftSkills,
+  getTechGroups,
+  LANGUAGES_AND_FRAMEWORKS,
+} from '../about/data';
+import { AUTHOR, SOCIAL_LINKS } from '../../consts';
+import { localizedPath, usePageTranslations, type Lang } from '../../i18n/utils';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = usePageTranslations(lang).about;
+const linkedin = SOCIAL_LINKS.find((link) => link.icon === 'linkedin');
+
+const sections = getSections(lang);
+const hardSkills = getHardSkills(lang);
+const softSkills = getSoftSkills(lang);
+const techGroups = getTechGroups(lang);
+const journey = getJourney(lang);
+const certificationGroups = getCertificationGroups(lang);
+const domains = getDomains(lang);
+const principles = getPrinciples(lang);
+---
+
+<BaseLayout title={t.metaTitle} description={t.metaDescription} lang={lang}>
+  <AboutHero lang={lang} />
+
+  <div class="container-page grid grid-cols-1 gap-10 pb-24 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16">
+    <SectionNav sections={sections} lang={lang} />
+
+    <div class="min-w-0 space-y-24 sm:space-y-28 lg:pt-2">
+      <AboutSection
+        id="skills"
+        eyebrow={t.skillsEyebrow}
+        title={t.skillsTitle}
+        intro={t.skillsIntro}
+      >
+        <h3 class="text-sm font-semibold tracking-wider text-subtle uppercase" data-reveal>
+          {t.hardSkillsTitle}
+        </h3>
+        <ul
+          class="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
+          role="list"
+          data-reveal-stagger="70"
+        >
+          {hardSkills.map((skill) => (
+            <li data-reveal>
+              <SkillCard skill={skill} />
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8 rounded-2xl border border-dashed border-border p-5 sm:p-6" data-reveal>
+          <p class="text-sm leading-relaxed text-muted">{t.languagesNote}</p>
+          <ul class="mt-4 flex flex-wrap gap-2" role="list">
+            {LANGUAGES_AND_FRAMEWORKS.map((name) => (
+              <li class="rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-fg">
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <h3 class="mt-14 text-sm font-semibold tracking-wider text-subtle uppercase" data-reveal>
+          {t.softSkillsTitle}
+        </h3>
+        <ul
+          class="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
+          role="list"
+          data-reveal-stagger="70"
+        >
+          {softSkills.map((skill) => (
+            <li data-reveal>
+              <SkillCard skill={skill} tone="muted" />
+            </li>
+          ))}
+        </ul>
+      </AboutSection>
+
+      <AboutSection id="stack" eyebrow={t.stackEyebrow} title={t.stackTitle} intro={t.stackIntro}>
+        <div class="space-y-5">
+          {techGroups.map((group) => (
+            <TechGroup group={group} />
+          ))}
+        </div>
+      </AboutSection>
+
+      <AboutSection
+        id="journey"
+        eyebrow={t.journeyEyebrow}
+        title={t.journeyTitle}
+        intro={t.journeyIntro}
+      >
+        <Timeline steps={journey} lang={lang} />
+      </AboutSection>
+
+      <AboutSection
+        id="certifications"
+        eyebrow={t.certEyebrow}
+        title={t.certTitle}
+        intro={t.certIntro}
+      >
+        <Certifications groups={certificationGroups} lang={lang} />
+      </AboutSection>
+
+      <AboutSection
+        id="background"
+        eyebrow={t.backgroundEyebrow}
+        title={t.backgroundTitle}
+        intro={t.backgroundIntro}
+      >
+        <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" role="list" data-reveal-stagger="70">
+          {domains.map((domain) => (
+            <li data-reveal>
+              <div class="hover-lift h-full">
+                <div class="group flex h-full items-start gap-4 rounded-2xl border border-border bg-surface p-5 transition-colors duration-300 hover:border-accent/50">
+                  <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent transition-transform duration-500 ease-spring motion-safe:group-hover:scale-110">
+                    <AboutIcon name={domain.icon} size={20} />
+                  </span>
+                  <span>
+                    <span class="block font-semibold tracking-tight">{domain.title}</span>
+                    <span class="mt-0.5 block text-sm text-muted">{domain.context}</span>
+                  </span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div
+          class="mt-10 rounded-2xl border border-border bg-linear-to-br from-accent-soft to-surface p-6 sm:p-8"
+          data-reveal
+        >
+          <p class="text-lg leading-relaxed font-medium text-balance sm:text-xl">{t.commitment}</p>
+          <ul class="mt-6 flex flex-wrap gap-3" role="list">
+            {principles.map((principle) => (
+              <li class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium shadow-soft">
+                <AboutIcon name={principle.icon} size={16} class="text-accent" />
+                {principle.title}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </AboutSection>
+
+      <section
+        id="whats-next"
+        aria-labelledby="whats-next-title"
+        class="scroll-mt-32 lg:scroll-mt-24"
+      >
+        <div
+          class="relative isolate overflow-hidden rounded-3xl border border-border bg-surface p-8 shadow-lift sm:p-12"
+          data-reveal="scale"
+        >
+          <div
+            class="absolute inset-0 -z-10 bg-[radial-gradient(40rem_20rem_at_100%_0%,var(--accent-soft),transparent_70%)]"
+            aria-hidden="true"
+          ></div>
+          <p class="text-sm font-semibold tracking-wider text-accent uppercase">{t.nextEyebrow}</p>
+          <h2
+            id="whats-next-title"
+            class="mt-2 max-w-xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+          >
+            {t.nextTitle}
+          </h2>
+          <div class="mt-4 max-w-2xl space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+            <p>{t.nextP1}</p>
+            <p>
+              {t.nextP2a}{' '}
+              <a
+                href={localizedPath(lang, '/projects/')}
+                class="link-underline font-medium text-accent"
+              >
+                {t.nextProjectsLink}
+              </a>{' '}
+              {t.nextP2b}
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={localizedPath(lang, '/contact/')}
+              class="press inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-contrast shadow-soft transition-shadow duration-300 hover:shadow-lift"
+            >
+              {t.contactMe}
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <a
+              href={`mailto:${AUTHOR.email}`}
+              class="press inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold transition-colors duration-300 hover:border-accent hover:text-accent"
+            >
+              <Icon name="mail" size={16} />
+              {t.email}
+            </a>
+            {linkedin && (
+              <a
+                href={linkedin.href}
+                target="_blank"
+                rel="me noopener"
+                class="press inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold transition-colors duration-300 hover:border-accent hover:text-accent"
+              >
+                <Icon name="linkedin" size={16} />
+                LinkedIn
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,11 +1,14 @@
 ---
 import Icon from './Icon.astro';
+import { defaultLang, useTranslations, type Lang } from '../i18n/utils';
 
 export interface Props {
   class?: string;
+  lang?: Lang;
 }
 
-const { class: className } = Astro.props;
+const { class: className, lang = defaultLang } = Astro.props;
+const t = useTranslations(lang).theme;
 ---
 
 <button
@@ -14,10 +17,12 @@ const { class: className } = Astro.props;
     'theme-toggle press relative inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-surface-2 hover:text-fg',
     className,
   ]}
-  aria-label="Dark mode"
+  aria-label={t.label}
   aria-pressed="false"
-  title="Toggle dark mode"
+  title={t.toDark}
   data-theme-toggle
+  data-label-to-dark={t.toDark}
+  data-label-to-light={t.toLight}
 >
   <Icon name="sun" size={20} class="theme-icon theme-icon-sun" />
   <Icon name="moon" size={20} class="theme-icon theme-icon-moon" />
@@ -72,7 +77,9 @@ const { class: className } = Astro.props;
     const dark = document.documentElement.classList.contains('dark');
     document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
       button.setAttribute('aria-pressed', String(dark));
-      button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      button.title = dark
+        ? (button.dataset.labelToLight ?? '')
+        : (button.dataset.labelToDark ?? '');
     });
   }
 

@@ -9,6 +9,14 @@ import rehypeKatex from 'rehype-katex';
 export default defineConfig({
   site: process.env.SITE_URL || 'https://theoparashkevov.github.io',
   trailingSlash: 'ignore',
+  // Keep in sync with src/i18n/utils.ts (see ADR-0013)
+  i18n: {
+    locales: ['en', 'zh', 'de'],
+    defaultLocale: 'en',
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   build: {
     format: 'directory',
   },
@@ -37,5 +45,16 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: 'en',
+        locales: {
+          en: 'en-US',
+          zh: 'zh-CN',
+          de: 'de',
+        },
+      },
+    }),
+  ],
 });
