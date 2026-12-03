@@ -18,7 +18,6 @@ npm run format && npm run check && npm run lint && npm test
 
 Never commit `dist/`, `.cache/`, or `node_modules/`.
 
-
 ## GitHub activity (Open Source page)
 
 The `/open-source/` page renders GitHub contribution data fetched at BUILD time
