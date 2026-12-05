@@ -1,7 +1,8 @@
 ---
 import AboutIcon from './AboutIcon.astro';
-import type { JourneyStep } from './data';
-import { usePageTranslations, type Lang } from '../../i18n/utils';
+import Icon from '../Icon.astro';
+import { sortJourney, type JourneyStep } from './data';
+import { localizedPath, usePageTranslations, type Lang } from '../../i18n/utils';
 
 export interface Props {
   steps: JourneyStep[];
@@ -10,103 +11,184 @@ export interface Props {
 
 const { steps, lang } = Astro.props;
 const t = usePageTranslations(lang).about;
+const sorted = sortJourney(steps, 'newest');
 ---
 
-<div class="relative">
-  <div
-    class="absolute top-2 bottom-2 left-5 w-px bg-linear-to-b from-accent via-accent-2/60 to-border sm:left-6"
-    aria-hidden="true"
-  ></div>
-  <ol class="relative" role="list">
-    {steps.map((step) => (
-      <li class="relative pb-10 pl-14 last:pb-0 sm:pl-20" data-reveal="left">
-        <span
-          class:list={[
-            'absolute top-0 left-0 flex size-10 items-center justify-center rounded-full border-4 border-bg shadow-soft sm:size-12',
-            step.kind === 'experience'
-              ? 'bg-accent text-accent-contrast'
-              : 'bg-surface-2 text-accent ring-1 ring-border',
-          ]}
-          aria-hidden="true"
+<div>
+  <div class="mb-8 flex flex-wrap items-center justify-between gap-3" data-reveal>
+    <div
+      class="inline-flex items-center gap-1 rounded-full border border-border bg-surface p-1 shadow-soft"
+      role="group"
+      aria-label={t.journeySortLabel}
+      data-journey-sort
+    >
+      <button
+        type="button"
+        data-sort-order="newest"
+        aria-pressed="true"
+        class="press rounded-full px-3.5 py-1.5 text-xs font-semibold text-muted transition-colors duration-200 hover:text-fg aria-pressed:bg-accent aria-pressed:text-accent-contrast"
+      >
+        {t.journeySortNewest}
+      </button>
+      <button
+        type="button"
+        data-sort-order="oldest"
+        aria-pressed="false"
+        class="press rounded-full px-3.5 py-1.5 text-xs font-semibold text-muted transition-colors duration-200 hover:text-fg aria-pressed:bg-accent aria-pressed:text-accent-contrast"
+      >
+        {t.journeySortOldest}
+      </button>
+    </div>
+    <a
+      href={localizedPath(lang, '/cv/')}
+      class="press inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold shadow-soft transition-colors duration-300 hover:border-accent hover:text-accent"
+    >
+      <Icon name="download" size={16} />
+      {t.cvExport}
+    </a>
+  </div>
+  <div class="relative" data-journey-timeline>
+    <div
+      class="absolute top-2 bottom-2 left-5 w-px bg-linear-to-b from-accent via-accent-2/60 to-border sm:left-6"
+      aria-hidden="true"
+    ></div>
+    <ol class="relative" role="list">
+      {sorted.map((step, index) => (
+        <li
+          class="relative pb-10 pl-14 last:pb-0 sm:pl-20"
+          data-reveal="left"
+          data-start={step.start}
+          data-end={step.end ?? ''}
+          data-pinned={step.pinned ? 'true' : undefined}
+          data-index={index}
         >
-          <AboutIcon name={step.icon} size={18} />
-        </span>
-        <article class="group rounded-2xl border border-border bg-surface p-5 shadow-soft transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-lift sm:p-6">
-          <div class="flex flex-wrap items-start gap-4">
-            {step.image &&
-              (Array.isArray(step.image) ? step.image : [step.image]).map((img) => (
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  width="64"
-                  height="64"
-                  loading="lazy"
-                  decoding="async"
-                  class="size-16 shrink-0 rounded-2xl border border-border bg-white object-contain p-1 transition-transform duration-500 ease-spring motion-safe:group-hover:scale-105"
-                />
-              ))}
-            <div class="min-w-0 flex-1">
-              <p class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide uppercase">
-                <span class:list={[step.kind === 'experience' ? 'text-accent-2' : 'text-accent']}>
-                  {step.kind === 'experience' ? t.journeyExperience : t.journeyEducation}
-                </span>
-                <span class="text-subtle" aria-hidden="true">
-                  ·
-                </span>
-                <span class="text-subtle">{step.label}</span>
-              </p>
-              <h3 class="mt-1.5 text-lg font-semibold tracking-tight text-balance sm:text-xl">
-                {step.title}
-              </h3>
-              <p class="mt-0.5 text-sm text-muted">
-                {step.placeHref ? (
-                  <a href={step.placeHref} target="_blank" rel="noopener" class="link-underline">
-                    {step.place}
-                  </a>
-                ) : (
-                  step.place
-                )}
-              </p>
+          <span
+            class:list={[
+              'absolute top-0 left-0 flex size-10 items-center justify-center rounded-full border-4 border-bg shadow-soft sm:size-12',
+              step.kind === 'experience'
+                ? 'bg-accent text-accent-contrast'
+                : 'bg-surface-2 text-accent ring-1 ring-border',
+            ]}
+            aria-hidden="true"
+          >
+            <AboutIcon name={step.icon} size={18} />
+          </span>
+          <article class="group rounded-2xl border border-border bg-surface p-5 shadow-soft transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-lift sm:p-6">
+            <div class="flex flex-wrap items-start gap-4">
+              {step.image &&
+                (Array.isArray(step.image) ? step.image : [step.image]).map((img) => (
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                    class="size-16 shrink-0 rounded-2xl border border-border bg-white object-contain p-1 transition-transform duration-500 ease-spring motion-safe:group-hover:scale-105"
+                  />
+                ))}
+              <div class="min-w-0 flex-1">
+                <p class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide uppercase">
+                  <span class:list={[step.kind === 'experience' ? 'text-accent-2' : 'text-accent']}>
+                    {step.kind === 'experience' ? t.journeyExperience : t.journeyEducation}
+                  </span>
+                  <span class="text-subtle" aria-hidden="true">
+                    ·
+                  </span>
+                  <span class="text-subtle">{step.label}</span>
+                </p>
+                <h3 class="mt-1.5 text-lg font-semibold tracking-tight text-balance sm:text-xl">
+                  {step.title}
+                </h3>
+                <p class="mt-0.5 text-sm text-muted">
+                  {step.placeHref ? (
+                    <a href={step.placeHref} target="_blank" rel="noopener" class="link-underline">
+                      {step.place}
+                    </a>
+                  ) : (
+                    step.place
+                  )}
+                </p>
+              </div>
             </div>
-          </div>
-          <div class="mt-4 space-y-3 text-sm leading-relaxed text-muted sm:text-base">
-            {step.body.map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
-          </div>
-          {step.highlights && (
-            <ul
-              class="mt-4 flex flex-wrap gap-2"
-              role="list"
-              aria-label={`${t.journeyHighlights}: ${step.title}`}
-            >
-              {step.highlights.map((highlight) => (
-                <li class="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
-                  {highlight}
-                </li>
+            <div class="mt-4 space-y-3 text-sm leading-relaxed text-muted sm:text-base">
+              {step.body.map((paragraph) => (
+                <p>{paragraph}</p>
               ))}
-            </ul>
-          )}
-          {step.people && (
-            <p class="mt-4 text-sm text-muted">
-              <span class="font-medium text-fg">{t.journeyPeople}:</span>{' '}
-              {step.people.map((person, index) => (
-                <>
-                  <a
-                    href={person.href}
-                    target="_blank"
-                    rel="noopener"
-                    class="link-underline font-medium"
-                  >
-                    {person.name}
-                  </a>
-                  {index < step.people!.length - 1 && <span aria-hidden="true"> · </span>}
-                </>
-              ))}
-            </p>
-          )}
-        </article>
-      </li>
-    ))}
-  </ol>
+            </div>
+            {step.highlights && (
+              <ul
+                class="mt-4 flex flex-wrap gap-2"
+                role="list"
+                aria-label={`${t.journeyHighlights}: ${step.title}`}
+              >
+                {step.highlights.map((highlight) => (
+                  <li class="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {step.people && (
+              <p class="mt-4 text-sm text-muted">
+                <span class="font-medium text-fg">{t.journeyPeople}:</span>{' '}
+                {step.people.map((person, index) => (
+                  <>
+                    <a
+                      href={person.href}
+                      target="_blank"
+                      rel="noopener"
+                      class="link-underline font-medium"
+                    >
+                      {person.name}
+                    </a>
+                    {index < step.people!.length - 1 && <span aria-hidden="true"> · </span>}
+                  </>
+                ))}
+              </p>
+            )}
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
 </div>
+
+<script>
+  function reorderTimeline(list: HTMLOListElement, order: 'newest' | 'oldest') {
+    const items = Array.from(list.querySelectorAll<HTMLLIElement>(':scope > li[data-start]'));
+    const direction = order === 'newest' ? -1 : 1;
+    items
+      .map((item) => ({
+        item,
+        index: Number(item.dataset.index),
+        start: Number(item.dataset.start),
+        end: item.dataset.end ? Number(item.dataset.end) : Infinity,
+        pinned: item.dataset.pinned === 'true',
+      }))
+      .sort(
+        (a, b) =>
+          (order === 'newest' ? Number(b.pinned) - Number(a.pinned) : 0) ||
+          direction * (a.start - b.start) ||
+          direction * (a.end - b.end) ||
+          a.index - b.index
+      )
+      .forEach(({ item }) => list.appendChild(item));
+  }
+
+  function initJourneySort() {
+    const toggle = document.querySelector<HTMLElement>('[data-journey-sort]');
+    const list = document.querySelector<HTMLOListElement>('[data-journey-timeline] ol');
+    if (!toggle || !list) return;
+    const buttons = toggle.querySelectorAll<HTMLButtonElement>('[data-sort-order]');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const order = button.dataset.sortOrder === 'oldest' ? 'oldest' : 'newest';
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        reorderTimeline(list, order);
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initJourneySort);
+</script>
