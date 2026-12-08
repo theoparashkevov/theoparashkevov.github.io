@@ -264,6 +264,10 @@ const en = {
     journeyExperience: 'Experience',
     journeyHighlights: 'Highlights',
     journeyPeople: 'Close professional relations',
+    journeySortLabel: 'Sort journey',
+    journeySortNewest: 'Newest first',
+    journeySortOldest: 'Oldest first',
+    cvExport: 'Export as CV',
     journeySteps: [
       {
         label: '2010 – 2015 · High school',
@@ -452,6 +456,27 @@ const en = {
     contactMe: 'Contact me',
     email: 'Email',
     opensNewTab: '(opens in a new tab)',
+  },
+  cv: {
+    metaTitle: 'CV',
+    metaDescription:
+      'Curriculum vitae of Teo Parashkevov, Machine Learning Engineer and Senior Python Developer, in the European (Europass) format.',
+    backToAbout: 'Back to about',
+    savePdf: 'Save as PDF',
+    profileTitle: 'About me',
+    workTitle: 'Work experience',
+    educationTitle: 'Education and training',
+    languagesTitle: 'Language skills',
+    skillsTitle: 'Digital skills',
+    softSkillsTitle: 'Soft skills',
+    domainsTitle: 'Industry experience',
+    certificationsTitle: 'Certifications',
+    languages: [
+      { name: 'Bulgarian', level: 'Mother tongue' },
+      { name: 'English', level: 'C1 · Cambridge CAE' },
+      { name: 'German', level: 'C1 · DSD II' },
+      { name: 'Chinese', level: 'HSK 4' },
+    ],
   },
   contact: {
     metaTitle: 'Contact',
@@ -781,6 +806,10 @@ const zh: PageStrings = {
     journeyExperience: '工作',
     journeyHighlights: '亮点',
     journeyPeople: '密切的合作关系',
+    journeySortLabel: '排序经历',
+    journeySortNewest: '最新优先',
+    journeySortOldest: '最早优先',
+    cvExport: '导出简历',
     journeySteps: [
       {
         label: '2010 – 2015 · 高中',
@@ -967,6 +996,27 @@ const zh: PageStrings = {
     contactMe: '联系我',
     email: '邮件',
     opensNewTab: '（在新标签页打开）',
+  },
+  cv: {
+    metaTitle: '简历',
+    metaDescription:
+      'Teo Parashkevov 的个人简历（欧式 Europass 格式）：机器学习工程师、高级 Python 开发者。',
+    backToAbout: '返回关于页',
+    savePdf: '保存为 PDF',
+    profileTitle: '关于我',
+    workTitle: '工作经历',
+    educationTitle: '教育与培训',
+    languagesTitle: '语言能力',
+    skillsTitle: '数字技能',
+    softSkillsTitle: '软技能',
+    domainsTitle: '行业经验',
+    certificationsTitle: '证书',
+    languages: [
+      { name: '保加利亚语', level: '母语' },
+      { name: '英语', level: 'C1 · Cambridge CAE' },
+      { name: '德语', level: 'C1 · DSD II' },
+      { name: '中文', level: 'HSK 4' },
+    ],
   },
   contact: {
     metaTitle: '联系',
@@ -1312,6 +1362,10 @@ const de: PageStrings = {
     journeyExperience: 'Berufserfahrung',
     journeyHighlights: 'Highlights',
     journeyPeople: 'Enge berufliche Beziehungen',
+    journeySortLabel: 'Werdegang sortieren',
+    journeySortNewest: 'Neueste zuerst',
+    journeySortOldest: 'Älteste zuerst',
+    cvExport: 'Als Lebenslauf exportieren',
     journeySteps: [
       {
         label: '2010 – 2015 · Gymnasium',
@@ -1500,6 +1554,27 @@ const de: PageStrings = {
     contactMe: 'Kontakt',
     email: 'E-Mail',
     opensNewTab: '(öffnet in neuem Tab)',
+  },
+  cv: {
+    metaTitle: 'Lebenslauf',
+    metaDescription:
+      'Lebenslauf von Teo Parashkevov, Machine-Learning-Engineer und Senior Python Developer, im europäischen (Europass-)Format.',
+    backToAbout: 'Zurück zu Über mich',
+    savePdf: 'Als PDF speichern',
+    profileTitle: 'Über mich',
+    workTitle: 'Berufserfahrung',
+    educationTitle: 'Ausbildung',
+    languagesTitle: 'Sprachkenntnisse',
+    skillsTitle: 'Digitale Kompetenzen',
+    softSkillsTitle: 'Soft Skills',
+    domainsTitle: 'Branchenerfahrung',
+    certificationsTitle: 'Zertifikate',
+    languages: [
+      { name: 'Bulgarisch', level: 'Muttersprache' },
+      { name: 'Englisch', level: 'C1 · Cambridge CAE' },
+      { name: 'Deutsch', level: 'C1 · DSD II' },
+      { name: 'Chinesisch', level: 'HSK 4' },
+    ],
   },
   contact: {
     metaTitle: 'Kontakt',

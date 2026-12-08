@@ -272,6 +272,12 @@ export interface JourneyPerson {
 
 export interface JourneyStep {
   kind: 'education' | 'experience';
+  /** Start year, used for sorting the timeline and the CV. */
+  start: number;
+  /** End year; undefined means the role is ongoing ("Present"). */
+  end?: number;
+  /** Pinned to the top of the newest-first order (the primary current role). */
+  pinned?: boolean;
   label: string;
   title: string;
   place: string;
@@ -287,32 +293,70 @@ export interface JourneyStep {
 // alts come from the dictionaries (src/i18n/pages.ts) in the same order.
 const JOURNEY_STRUCTURE: {
   kind: 'education' | 'experience';
+  start: number;
+  end?: number;
+  pinned?: boolean;
   icon: AboutIconName;
   images?: string[];
   placeHref?: string;
   people?: JourneyPerson[];
 }[] = [
-  { kind: 'education', icon: 'graduation-cap', images: ['/assets/img/deutsche-schule-ruse.jpg'] },
-  { kind: 'education', icon: 'languages', images: ['/assets/img/SEU.jpg'] },
-  { kind: 'experience', icon: 'code', images: ['/assets/img/SEU.jpg'] },
-  { kind: 'experience', icon: 'briefcase', images: ['/assets/img/companies/microsoft.svg'] },
-  { kind: 'education', icon: 'graduation-cap', images: ['/assets/img/SEU.jpg'] },
-  { kind: 'experience', icon: 'terminal', images: ['/assets/img/companies/clusterdesktop.png'] },
-  { kind: 'experience', icon: 'code', images: ['/assets/img/companies/incess.png'] },
+  {
+    kind: 'education',
+    start: 2010,
+    end: 2015,
+    icon: 'graduation-cap',
+    images: ['/assets/img/deutsche-schule-ruse.jpg'],
+  },
+  { kind: 'education', start: 2015, end: 2016, icon: 'languages', images: ['/assets/img/SEU.jpg'] },
+  { kind: 'experience', start: 2019, end: 2020, icon: 'code', images: ['/assets/img/SEU.jpg'] },
   {
     kind: 'experience',
+    start: 2019,
+    end: 2020,
+    icon: 'briefcase',
+    images: ['/assets/img/companies/microsoft.svg'],
+  },
+  {
+    kind: 'education',
+    start: 2016,
+    end: 2021,
+    icon: 'graduation-cap',
+    images: ['/assets/img/SEU.jpg'],
+  },
+  {
+    kind: 'experience',
+    start: 2020,
+    end: 2022,
+    icon: 'terminal',
+    images: ['/assets/img/companies/clusterdesktop.png'],
+  },
+  {
+    kind: 'experience',
+    start: 2021,
+    end: 2022,
+    icon: 'code',
+    images: ['/assets/img/companies/incess.png'],
+  },
+  {
+    kind: 'experience',
+    start: 2022,
+    end: 2024,
     icon: 'briefcase',
     images: ['/assets/img/companies/b-eye.png'],
     placeHref: 'https://b-eye.com/',
   },
   {
     kind: 'experience',
+    start: 2024,
     icon: 'users',
     images: ['/assets/img/companies/b-eye.png'],
     placeHref: 'https://b-eye.com/',
   },
   {
     kind: 'experience',
+    start: 2022,
+    end: 2023,
     icon: 'briefcase',
     images: ['/assets/img/consulting/edwards.png'],
     placeHref: 'https://www.edwards.com/',
@@ -328,12 +372,16 @@ const JOURNEY_STRUCTURE: {
   },
   {
     kind: 'experience',
+    start: 2022,
+    end: 2023,
     icon: 'briefcase',
     images: ['/assets/img/consulting/astrazeneca.png', '/assets/img/consulting/msd.png'],
   },
   {
     kind: 'experience',
     icon: 'briefcase',
+    start: 2024,
+    end: 2024,
     images: ['/assets/img/consulting/valmet.png'],
     placeHref: 'https://www.valmet.com/',
     people: [
@@ -344,6 +392,8 @@ const JOURNEY_STRUCTURE: {
   {
     kind: 'experience',
     icon: 'briefcase',
+    start: 2025,
+    end: 2026,
     images: ['/assets/img/consulting/merck.png'],
     placeHref: 'https://www.merckgroup.com/en',
     people: [
@@ -358,6 +408,8 @@ const JOURNEY_STRUCTURE: {
   {
     kind: 'experience',
     icon: 'briefcase',
+    start: 2026,
+    end: 2026,
     images: ['/assets/img/consulting/novocure.png'],
     placeHref: 'https://www.novocure.com/',
     people: [
@@ -369,6 +421,8 @@ const JOURNEY_STRUCTURE: {
   {
     kind: 'experience',
     icon: 'cpu',
+    start: 2025,
+    pinned: true,
     images: ['/assets/img/companies/fluxanalytics.png'],
     placeHref: 'https://www.fluxanalytics.ai/',
   },
@@ -384,6 +438,9 @@ export function getJourney(lang: Lang): JourneyStep[] {
     }));
     return {
       kind: structure.kind,
+      start: structure.start,
+      end: structure.end,
+      pinned: structure.pinned,
       icon: structure.icon,
       placeHref: structure.placeHref,
       people: structure.people,
@@ -395,6 +452,30 @@ export function getJourney(lang: Lang): JourneyStep[] {
       highlights: [...step.highlights],
     };
   });
+}
+
+export type JourneyOrder = 'newest' | 'oldest';
+
+/**
+ * Sorts journey steps by recency. `newest` puts the pinned primary current
+ * role first, then the most recent start years (ongoing roles before ended
+ * ones); `oldest` is the plain chronological order. Steps that share the
+ * same dates keep their original relative order.
+ */
+export function sortJourney(steps: JourneyStep[], order: JourneyOrder): JourneyStep[] {
+  const direction = order === 'newest' ? -1 : 1;
+  return steps
+    .map((step, index) => ({ step, index }))
+    .sort(
+      (a, b) =>
+        (order === 'newest'
+          ? Number(b.step.pinned ?? false) - Number(a.step.pinned ?? false)
+          : 0) ||
+        direction * (a.step.start - b.step.start) ||
+        direction * ((a.step.end ?? Infinity) - (b.step.end ?? Infinity)) ||
+        a.index - b.index
+    )
+    .map(({ step }) => step);
 }
 
 export interface CertificationCourse {
