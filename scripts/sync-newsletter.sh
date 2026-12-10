@@ -5,7 +5,9 @@
 # Pulls the date-keyed digest files from the private newsletter repo
 # (.newsletter.repo.env at the repo root; gitignored) and lands them in
 # astro-site/src/content/newsletter/en/ via a feature branch + PR into
-# development. Idempotent: editions are keyed by filename (YYYY-MM-DD.md),
+# development, then promotes development to master through a second,
+# CI-gated PR (see scripts/promote-development.sh).
+# Idempotent: editions are keyed by filename (YYYY-MM-DD.md),
 # so re-runs and the twice-daily cron entries are safe no-ops once synced.
 #
 # All git work happens in a temp clone; the developer's working tree and
@@ -102,3 +104,7 @@ fi
 log "PR #$pr_number created"
 tea pulls merge "$pr_number" --repo "$REPO_SLUG" >/dev/null
 log "PR #$pr_number merged into $BASE_BRANCH"
+
+# Chain: promote development to master (CI-gated, deploys to production).
+"$REPO_ROOT/scripts/promote-development.sh"
+
