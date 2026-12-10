@@ -422,9 +422,17 @@ const JOURNEY_STRUCTURE: {
     kind: 'experience',
     icon: 'cpu',
     start: 2025,
-    pinned: true,
+    end: 2026,
     images: ['/assets/img/companies/fluxanalytics.png'],
     placeHref: 'https://www.fluxanalytics.ai/',
+  },
+  {
+    kind: 'experience',
+    icon: 'sparkles',
+    start: 2026,
+    pinned: true,
+    images: ['/assets/img/companies/adesso.svg'],
+    placeHref: 'https://www.adesso.com/',
   },
 ];
 

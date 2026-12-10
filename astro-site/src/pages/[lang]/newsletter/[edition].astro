@@ -6,17 +6,19 @@ import { routedLangs, type Lang } from '../../../i18n/utils';
 export async function getStaticPaths() {
   const editions = await getEditions();
   return routedLangs.flatMap((lang: Lang) =>
-    editions.map((edition) => ({
+    editions.map((edition, index) => ({
       params: { lang, edition: editionId(edition) },
-      props: { edition },
+      props: { edition, newer: editions[index - 1], older: editions[index + 1] },
     }))
   );
 }
 
-const { lang, edition } = Astro.props as {
+const { lang, edition, newer, older } = Astro.props as {
   lang: Lang;
   edition: Awaited<ReturnType<typeof getEditions>>[number];
+  newer: Awaited<ReturnType<typeof getEditions>>[number] | undefined;
+  older: Awaited<ReturnType<typeof getEditions>>[number] | undefined;
 };
 ---
 
-<NewsletterEditionPage lang={lang} edition={edition} />
+<NewsletterEditionPage lang={lang} edition={edition} newer={newer} older={older} />
