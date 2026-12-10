@@ -33,3 +33,13 @@ The site is trilingual: English (default, unprefixed URLs), Chinese (`/zh/`), Ge
 ## Content
 
 Blog posts are markdown in `astro-site/src/content/blog/` (front-matter schema in `src/content.config.ts`, documented in `docs/handbook/content-pipeline.md`). Slug = filename. Drafts (`draft: true`) are excluded everywhere, including translation.
+
+## Newsletter digest automation
+
+The AI digest newsletter is fully automated — don't run these steps by hand unless debugging:
+
+- Digests are generated into the **private** GitHub repo `theoparashkevov/newsletter.theoparashkevov.github.io` as `digest/YYYY-MM-DD.md` (plus `digest/index.md`). Front-matter: `date` (required), optional `window_start`/`window_end`, `news_count`, `papers_count`, `status`, `coverage_notes`.
+- A user crontab entry (two entries at `15 2` and `15 3` America/New_York ≈ 09:15 Europe/Sofia year-round; log at `~/.local/log/newsletter-sync.log`) runs `scripts/sync-newsletter.sh`, which copies new editions into `astro-site/src/content/newsletter/en/`, opens a PR into `development` (auto-merged), then chains into `scripts/promote-development.sh`.
+- `scripts/promote-development.sh` opens a PR `development → master` and merges it **only after CI is green** (polls the combined commit status, 30-min timeout). It is idempotent: it clones to a temp bare repo and uses `git merge-base --is-ancestor` to detect that `development` is already contained in `master` — **never** compare branch SHAs for "is ahead", because after a dev→master merge commit the SHAs always differ and the resulting empty PR is unmergeable (Forgejo refuses with a misleading 405 "Please try again later"). Plain `git fetch origin a b` in a bare clone only fills FETCH_HEAD — use explicit refspecs.
+- Site side: collection `newsletter` in `src/content.config.ts`, lib `src/lib/newsletter.ts`, pages `/newsletter/` + `/newsletter/[edition]/` + `/newsletter/rss.xml`; i18n strings under the `newsletter` section in `src/i18n/pages.ts` and `footer.newsletter` in `src/i18n/ui.ts`.
+- Credentials for the private repo live in the gitignored repo-root `.newsletter.repo.env` (`NEWSLETTER_REPO`, `PAT_KEY`). Pass tokens via `http.extraHeader=Authorization: Basic base64(x-access-token:PAT)` — never URL-embed them (the PAT contains shell-breaking characters).
