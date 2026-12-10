@@ -4,13 +4,13 @@ import { editionId, getEditions } from '../../lib/newsletter';
 
 export async function getStaticPaths() {
   const editions = await getEditions();
-  return editions.map((edition) => ({
+  return editions.map((edition, index) => ({
     params: { edition: editionId(edition) },
-    props: { edition },
+    props: { edition, newer: editions[index - 1], older: editions[index + 1] },
   }));
 }
 
-const { edition } = Astro.props;
+const { edition, newer, older } = Astro.props;
 ---
 
-<NewsletterEditionPage lang="en" edition={edition} />
+<NewsletterEditionPage lang="en" edition={edition} newer={newer} older={older} />
