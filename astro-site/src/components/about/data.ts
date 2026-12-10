@@ -432,7 +432,7 @@ const JOURNEY_STRUCTURE: {
     start: 2026,
     pinned: true,
     images: ['/assets/img/companies/adesso.svg'],
-    placeHref: 'https://www.adesso.com/',
+    placeHref: 'https://www.adesso.bg/en/home/index-2.jsp',
   },
 ];
 
