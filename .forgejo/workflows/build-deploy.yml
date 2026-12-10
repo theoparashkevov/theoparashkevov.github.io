@@ -44,7 +44,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: http://forgejo.internal.binary-rise/actions/checkout@v4
 
       - name: Install dependencies
         run: npm ci
@@ -91,7 +91,7 @@ jobs:
           docker version
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: http://forgejo.internal.binary-rise/actions/checkout@v4
 
       - name: Configure variables
         run: |
@@ -189,7 +189,7 @@ jobs:
           echo "all deploy permissions present in ${NAMESPACE}"
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: http://forgejo.internal.binary-rise/actions/checkout@v4
 
       - name: Configure Kubernetes manifests
         run: |
