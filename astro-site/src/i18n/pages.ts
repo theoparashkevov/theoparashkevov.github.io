@@ -478,6 +478,24 @@ const en = {
       { name: 'Chinese', level: 'HSK 4' },
     ],
   },
+  newsletter: {
+    metaTitle: 'AI Newsletter',
+    metaDescription:
+      'A daily, automatically generated digest of AI news and research papers. Subscribe via RSS or read the latest edition here.',
+    title: 'AI & CS Digest',
+    intro:
+      'Every morning a scheduled agent collects the notable AI news and research papers of the day into a digest. Subscribe to the feed, or read the latest edition below.',
+    subscribeTitle: 'Subscribe',
+    subscribeText: 'Add the RSS feed to your reader to get every edition as it lands.',
+    feedLabel: 'RSS feed',
+    latestBadge: 'Latest edition',
+    archiveTitle: 'Past editions',
+    newsCount: '{count} news',
+    papersCount: '{count} papers',
+    windowLabel: 'Coverage window',
+    generatedLabel: 'Automatically generated digest',
+    backToLatest: 'Back to the latest edition',
+  },
   contact: {
     metaTitle: 'Contact',
     metaDescription:
@@ -1017,6 +1035,23 @@ const zh: PageStrings = {
       { name: '德语', level: 'C1 · DSD II' },
       { name: '中文', level: 'HSK 4' },
     ],
+  },
+  newsletter: {
+    metaTitle: 'AI 简报',
+    metaDescription: '每日自动生成的 AI 新闻与研究论文摘要。可通过 RSS 订阅，或在此阅读最新一期。',
+    title: 'AI 与 CS 简报',
+    intro:
+      '每天清晨，定时运行的智能体会收集当天的重要 AI 新闻与研究论文，整理成简报。订阅 RSS feed，或在下方阅读最新一期。',
+    subscribeTitle: '订阅',
+    subscribeText: '将 RSS feed 添加到你的阅读器，每一期发布后即可收到。',
+    feedLabel: 'RSS feed',
+    latestBadge: '最新一期',
+    archiveTitle: '往期内容',
+    newsCount: '{count} 条新闻',
+    papersCount: '{count} 篇论文',
+    windowLabel: '覆盖时间窗',
+    generatedLabel: '自动生成的简报',
+    backToLatest: '返回最新一期',
   },
   contact: {
     metaTitle: '联系',
@@ -1575,6 +1610,24 @@ const de: PageStrings = {
       { name: 'Deutsch', level: 'C1 · DSD II' },
       { name: 'Chinesisch', level: 'HSK 4' },
     ],
+  },
+  newsletter: {
+    metaTitle: 'AI-Newsletter',
+    metaDescription:
+      'Ein täglich automatisch erstellter Überblick über AI-Nachrichten und Forschungspapiere. Abonniere den RSS-Feed oder lies die neueste Ausgabe hier.',
+    title: 'AI- & CS-Digest',
+    intro:
+      'Jeden Morgen sammelt ein geplanter Agent die wichtigsten AI-Nachrichten und Forschungspapiere des Tages in einem Digest. Abonniere den Feed oder lies die neueste Ausgabe unten.',
+    subscribeTitle: 'Abonnieren',
+    subscribeText: 'Füge den RSS-Feed in deinen Reader ein, um jede Ausgabe zu erhalten.',
+    feedLabel: 'RSS-Feed',
+    latestBadge: 'Neueste Ausgabe',
+    archiveTitle: 'Frühere Ausgaben',
+    newsCount: '{count} Nachrichten',
+    papersCount: '{count} Papiere',
+    windowLabel: 'Abgedeckter Zeitraum',
+    generatedLabel: 'Automatisch erstellter Digest',
+    backToLatest: 'Zur neuesten Ausgabe',
   },
   contact: {
     metaTitle: 'Kontakt',
