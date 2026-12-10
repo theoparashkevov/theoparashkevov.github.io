@@ -21,4 +21,17 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+const newsletter = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/newsletter' }),
+  schema: z.object({
+    date: z.coerce.date(),
+    window_start: z.string().optional(),
+    window_end: z.string().optional(),
+    news_count: z.number().int().nonnegative().optional(),
+    papers_count: z.number().int().nonnegative().optional(),
+    status: z.string().optional(),
+    coverage_notes: z.string().optional(),
+  }),
+});
+
+export const collections = { blog, newsletter };

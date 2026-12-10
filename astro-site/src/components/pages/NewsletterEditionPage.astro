@@ -1,0 +1,61 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import type { Edition } from '../../lib/newsletter';
+import { editionTitle } from '../../lib/newsletter';
+import { formatDate } from '../../lib/posts';
+import { format, localizedPath, usePageTranslations, type Lang } from '../../i18n/utils';
+
+export interface Props {
+  lang: Lang;
+  edition: Edition;
+}
+
+const { lang, edition } = Astro.props;
+const t = usePageTranslations(lang).newsletter;
+const { Content } = await render(edition);
+---
+
+<BaseLayout
+  title={`${editionTitle(edition)} · ${t.metaTitle}`}
+  description={t.metaDescription}
+  lang={lang}
+>
+  <div class="container-page py-14 sm:py-20">
+    <nav data-reveal>
+      <a
+        href={localizedPath(lang, '/newsletter/')}
+        class="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors duration-200 hover:text-accent"
+      >
+        <Icon name="arrow-left" size={16} />
+        {t.backToLatest}
+      </a>
+    </nav>
+
+    <article class="mt-8">
+      <header class="max-w-3xl" data-reveal>
+        <h1 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+          {editionTitle(edition)}
+        </h1>
+        <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-subtle">
+          <p>{formatDate(edition.data.date, 'long', lang)}</p>
+          {edition.data.news_count !== undefined && (
+            <p>{format(t.newsCount, { count: edition.data.news_count })}</p>
+          )}
+          {edition.data.papers_count !== undefined && (
+            <p>{format(t.papersCount, { count: edition.data.papers_count })}</p>
+          )}
+          {edition.data.window_start && edition.data.window_end && (
+            <p>
+              {t.windowLabel}: {edition.data.window_start} → {edition.data.window_end}
+            </p>
+          )}
+        </div>
+      </header>
+      <div class="prose-article mt-8">
+        <Content />
+      </div>
+    </article>
+  </div>
+</BaseLayout>

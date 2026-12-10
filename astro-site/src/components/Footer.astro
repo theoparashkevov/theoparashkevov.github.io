@@ -65,6 +65,15 @@ const year = new Date().getFullYear();
             </li>
           );
         })}
+        <li>
+          <a
+            href={localizedPath(lang, '/newsletter/')}
+            class="social-link inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface text-muted transition-[color,border-color,box-shadow,translate] duration-300 ease-spring hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:shadow-soft focus-visible:text-accent"
+            title={t.footer.newsletter}
+          >
+            <Icon name="newspaper" size={18} label={t.footer.newsletter} />
+          </a>
+        </li>
       </ul>
     </div>
   </div>

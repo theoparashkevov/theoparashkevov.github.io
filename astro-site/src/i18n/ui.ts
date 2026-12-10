@@ -42,6 +42,7 @@ const en = {
     connect: 'Connect',
     builtWith: 'Built with',
     backToTop: 'Back to top',
+    newsletter: 'AI newsletter',
   },
   home: {
     badge: 'Writing about ML, Python & software craft',
@@ -280,6 +281,7 @@ const zh: UiStrings = {
     connect: '联系',
     builtWith: '基于',
     backToTop: '回到顶部',
+    newsletter: 'AI 简报',
   },
   home: {
     badge: '撰写关于 ML、Python 与软件工程的文章',
@@ -504,6 +506,7 @@ const de: UiStrings = {
     connect: 'Kontakt',
     builtWith: 'Erstellt mit',
     backToTop: 'Nach oben',
+    newsletter: 'AI-Newsletter',
   },
   home: {
     badge: 'Über ML, Python & Software-Handwerk',

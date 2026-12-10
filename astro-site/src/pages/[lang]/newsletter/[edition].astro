@@ -1,0 +1,22 @@
+---
+import NewsletterEditionPage from '../../../components/pages/NewsletterEditionPage.astro';
+import { editionId, getEditions } from '../../../lib/newsletter';
+import { routedLangs, type Lang } from '../../../i18n/utils';
+
+export async function getStaticPaths() {
+  const editions = await getEditions();
+  return routedLangs.flatMap((lang: Lang) =>
+    editions.map((edition) => ({
+      params: { lang, edition: editionId(edition) },
+      props: { edition },
+    }))
+  );
+}
+
+const { lang, edition } = Astro.props as {
+  lang: Lang;
+  edition: Awaited<ReturnType<typeof getEditions>>[number];
+};
+---
+
+<NewsletterEditionPage lang={lang} edition={edition} />
