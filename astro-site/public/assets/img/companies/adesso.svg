@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" role="img" aria-label="adesso logo">
+  <rect width="240" height="80" fill="#ffffff"/>
+  <text x="120" y="52" font-family="Verdana, Arial, sans-serif" font-size="40" font-weight="bold" fill="#004f9f" text-anchor="middle">adesso</text>
+  <circle cx="196" cy="18" r="6" fill="#f7a600"/>
+</svg>
