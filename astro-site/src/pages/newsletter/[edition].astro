@@ -1,0 +1,16 @@
+---
+import NewsletterEditionPage from '../../components/pages/NewsletterEditionPage.astro';
+import { editionId, getEditions } from '../../lib/newsletter';
+
+export async function getStaticPaths() {
+  const editions = await getEditions();
+  return editions.map((edition) => ({
+    params: { edition: editionId(edition) },
+    props: { edition },
+  }));
+}
+
+const { edition } = Astro.props;
+---
+
+<NewsletterEditionPage lang="en" edition={edition} />
